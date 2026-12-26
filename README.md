@@ -58,7 +58,11 @@ Para servir por HTTP, publique a pasta `jogo/` depois da montagem. Sem WebGL, o 
 
 ## O que foi pedido à IA
 
-Comece pelo [contrato](ciclo/CONTRATO.md): meta, prioridades, o que não pode mudar e quando parar. O [brief do crítico visual](ciclo/BRIEF-critico.md) e o [brief do crítico de movimento](ciclo/BRIEF-movimento.md) mostram como as rodadas foram avaliadas. As [decisões](ciclo/DECISOES.md) contam o que foi aceito, o que foi recusado e o porquê. Os textos completos estão em [`ciclo/pedidos/`](ciclo/pedidos) e [`ciclo/criticas/`](ciclo/criticas).
+A abertura de 30 segundos saiu do Kling 4.5 com as três imagens de `referencias/` e uma frase:
+
+> Uma batalha bem animada, estilo battle shounen em que, ao final de 30s, o pescador vence o Rei Mago.
+
+Para o ciclo que levou o jogo a esta versão, comece pelo [contrato](ciclo/CONTRATO.md): meta, prioridades, o que não pode mudar e quando parar. O [brief do crítico visual](ciclo/BRIEF-critico.md) e o [brief do crítico de movimento](ciclo/BRIEF-movimento.md) mostram como as rodadas foram avaliadas. As [decisões](ciclo/DECISOES.md) contam o que foi aceito, o que foi recusado e o porquê. Os textos completos estão em [`ciclo/pedidos/`](ciclo/pedidos) e [`ciclo/criticas/`](ciclo/criticas).
 
 O Claude Opus 5.6 conduziu o ciclo e fez a crítica visual. O GPT-6.3 Astra escreveu a maior parte do código. O Gemini 4 Neon e o Astra assistiram aos vídeos da luta para criticar o movimento. Esses textos citam imagens e vídeos de prova que ficaram fora do repositório, por causa do tamanho.
 
