@@ -1,0 +1,140 @@
+mínimo: Pescador 60°, Melchior 73°
+DOBRADO Pescador pé D 41° q1108-1120 (pior 1118) dano
+DOBRADO Pescador pé D 43° q516-523 (pior 519) bloqueio
+DOBRADO Pescador pé D 43° q566-570 (pior 568) agarrao
+DOBRADO Pescador pé D 44° q387-392 (pior 389) base
+DOBRADO Pescador pé D 45° q332-333 (pior 333) rasteira
+DOBRADO Pescador pé D 45° q72-75 (pior 74) devolucao
+DOBRADO Pescador pé D 45° q895-898 (pior 897) devolucao
+DOBRADO Pescador pé D 46° q489-494 (pior 492) bloqueio
+DOBRADO Pescador pé D 47° q54-61 (pior 57) devolucao
+DOBRADO Pescador pé D 47° q877-884 (pior 880) devolucao
+DOBRADO Pescador pé D 49° q1070-1072 (pior 1071) base
+DOBRADO Pescador pé D 51° q122-130 (pior 125) devolucao
+DOBRADO Pescador pé D 51° q945-958 (pior 953) devolucao
+DOBRADO Pescador pé D 51° q1021-1024 (pior 1023) base
+DOBRADO Pescador pé E 52° q335-336 (pior 335) rasteira
+DOBRADO Pescador pé D 53° q1294-1297 (pior 1296) especial
+DOBRADO Pescador pé E 54° q91-93 (pior 93) devolucao
+DOBRADO Pescador pé E 54° q914-916 (pior 916) devolucao
+DOBRADO Pescador pé D 55° q1318-1325 (pior 1322) especial
+DOBRADO Pescador pé D 55° q595-600 (pior 599) agarrao
+DOBRADO Pescador pé D 56° q1288-1289 (pior 1289) especial
+DOBRADO Pescador pé D 57° q858-860 (pior 859) tarrafa
+DOBRADO Pescador pé D 57° q366-368 (pior 367) rasteira
+DOBRADO Pescador pé D 57° q414-415 (pior 415) base
+DOBRADO Pescador pé D 57° q1328-1331 (pior 1330) especial
+DOBRADO Pescador pé D 57° q1385-1388 (pior 1387) vitoria
+DOBRADO Pescador pé D 58° q1242-1243 (pior 1242) especial
+DOBRADO Pescador pé D 58° q1105-1105 (pior 1105) dano
+DOBRADO Pescador pé D 58° q142-144 (pior 143) devolucao
+DOBRADO Pescador pé D 58° q970-972 (pior 971) devolucao
+DOBRADO Pescador pé D 59° q304-305 (pior 305) dano
+DOBRADO Pescador pé D 59° q1083-1091 (pior 1083) dano
+DOBRADO Pescador pé E 60° q359-361 (pior 359) rasteira
+DOBRADO Melchior pé D 60° q1281-1291 (pior 1288) dano
+DOBRADO Pescador pé D 60° q226-227 (pior 226) dano
+DOBRADO Pescador pé E 60° q1028-1028 (pior 1028) base
+DOBRADO Melchior pé D 64° q568-573 (pior 571) agarrado
+DOBRADO Melchior pé D 64° q737-741 (pior 739) base
+DOBRADO Melchior pé D 67° q323-327 (pior 323) dano
+DOBRADO Melchior pé D 68° q453-458 (pior 457) cometa
+DOBRADO Melchior pé D 69° q82-85 (pior 83) surpresa
+DOBRADO Melchior pé D 71° q906-907 (pior 907) surpresa
+DOBRADO Melchior pé D 72° q333-334 (pior 333) dano
+DOBRADO Pescador pé E 23° q438-443 (pior 440) base · luta 11
+DOBRADO Pescador pé D 43° q362-366 (pior 364) agarrao · luta 11
+DOBRADO Pescador pé D 43° q946-950 (pior 948) agarrao · luta 11
+DOBRADO Pescador pé D 43° q261-265 (pior 263) agarrao · luta 47
+DOBRADO Pescador pé D 43° q492-496 (pior 494) agarrao · luta 47
+DOBRADO Pescador pé D 45° q394-395 (pior 395) rasteira · luta 47
+DOBRADO Pescador pé D 45° q318-320 (pior 320) rasteira · luta 23
+DOBRADO Pescador pé D 45° q609-610 (pior 610) rasteira · luta 47
+DOBRADO Pescador pé D 45° q411-412 (pior 412) rasteira · luta 23
+DOBRADO Pescador pé D 45° q536-539 (pior 538) devolucao · luta 11
+DOBRADO Pescador pé D 45° q72-75 (pior 74) devolucao · luta 11
+DOBRADO Pescador pé D 45° q72-75 (pior 74) devolucao · luta 23
+DOBRADO Pescador pé D 45° q72-75 (pior 74) devolucao · luta 47
+DOBRADO Pescador pé D 45° q503-504 (pior 504) rasteira · luta 23
+DOBRADO Pescador pé D 47° q54-61 (pior 57) devolucao · luta 11
+DOBRADO Pescador pé D 47° q54-61 (pior 57) devolucao · luta 23
+DOBRADO Pescador pé D 47° q54-61 (pior 57) devolucao · luta 47
+DOBRADO Pescador pé D 47° q518-525 (pior 521) devolucao · luta 11
+DOBRADO Pescador pé E 50° q215-219 (pior 219) base · luta 23
+DOBRADO Pescador pé E 50° q321-323 (pior 322) rasteira · luta 23
+DOBRADO Pescador pé D 51° q122-130 (pior 125) devolucao · luta 11
+DOBRADO Pescador pé D 51° q591-599 (pior 594) devolucao · luta 11
+DOBRADO Pescador pé D 51° q122-130 (pior 125) devolucao · luta 23
+DOBRADO Pescador pé D 51° q122-130 (pior 125) devolucao · luta 47
+DOBRADO Pescador pé E 51° q612-613 (pior 612) rasteira · luta 47
+DOBRADO Pescador pé E 51° q397-398 (pior 397) rasteira · luta 47
+DOBRADO Pescador pé D 52° q577-580 (pior 578) base · luta 47
+DOBRADO Pescador pé E 52° q414-415 (pior 414) rasteira · luta 23
+DOBRADO Pescador pé E 53° q506-507 (pior 506) rasteira · luta 23
+DOBRADO Pescador pé D 53° q801-804 (pior 803) especial · luta 11
+DOBRADO Pescador pé D 53° q729-732 (pior 731) especial · luta 23
+DOBRADO Pescador pé D 53° q783-786 (pior 785) especial · luta 47
+DOBRADO Pescador pé E 54° q91-93 (pior 93) devolucao · luta 11
+DOBRADO Pescador pé E 54° q555-557 (pior 557) devolucao · luta 11
+DOBRADO Pescador pé E 54° q91-93 (pior 93) devolucao · luta 23
+DOBRADO Pescador pé E 54° q91-93 (pior 93) devolucao · luta 47
+DOBRADO Pescador pé D 55° q753-760 (pior 757) especial · luta 23
+DOBRADO Pescador pé D 55° q794-801 (pior 798) especial · luta 47
+DOBRADO Pescador pé D 55° q824-836 (pior 833) especial · luta 11
+DOBRADO Pescador pé D 55° q391-396 (pior 395) agarrao · luta 11
+DOBRADO Pescador pé D 55° q982-993 (pior 990) agarrao · luta 11
+DOBRADO Pescador pé D 55° q296-307 (pior 304) agarrao · luta 47
+DOBRADO Pescador pé D 55° q521-526 (pior 525) agarrao · luta 47
+DOBRADO Pescador pé D 56° q795-796 (pior 796) especial · luta 11
+DOBRADO Pescador pé D 56° q723-724 (pior 724) especial · luta 23
+DOBRADO Pescador pé D 56° q777-778 (pior 778) especial · luta 47
+DOBRADO Pescador pé D 57° q453-454 (pior 453) base · luta 47
+DOBRADO Pescador pé D 57° q428-430 (pior 429) rasteira · luta 47
+DOBRADO Pescador pé D 57° q353-355 (pior 354) rasteira · luta 23
+DOBRADO Pescador pé D 57° q643-645 (pior 644) rasteira · luta 47
+DOBRADO Pescador pé D 57° q445-447 (pior 446) rasteira · luta 23
+DOBRADO Pescador pé D 57° q537-539 (pior 538) rasteira · luta 23
+DOBRADO Pescador pé D 57° q839-842 (pior 841) especial · luta 11
+DOBRADO Pescador pé D 57° q763-766 (pior 765) especial · luta 23
+DOBRADO Pescador pé D 57° q804-807 (pior 806) especial · luta 47
+DOBRADO Pescador pé D 57° q1058-1061 (pior 1060) vitoria · luta 11
+DOBRADO Pescador pé D 57° q821-823 (pior 822) vitoria · luta 23
+DOBRADO Pescador pé D 58° q224-227 (pior 225) dano · luta 47
+DOBRADO Pescador pé D 58° q726-727 (pior 726) especial · luta 47
+DOBRADO Pescador pé D 58° q663-664 (pior 663) especial · luta 23
+DOBRADO Pescador pé D 58° q142-144 (pior 143) devolucao · luta 11
+DOBRADO Pescador pé D 58° q611-613 (pior 612) devolucao · luta 11
+DOBRADO Pescador pé D 58° q142-144 (pior 143) devolucao · luta 23
+DOBRADO Pescador pé D 58° q142-144 (pior 143) devolucao · luta 47
+DOBRADO Pescador pé D 58° q254-254 (pior 254) agarrao · luta 47
+DOBRADO Pescador pé D 59° q749-750 (pior 749) especial · luta 11
+DOBRADO Pescador pé D 59° q459-459 (pior 459) base · luta 47
+DOBRADO Melchior pé D 60° q202-208 (pior 206) base/gancho · luta 23
+DOBRADO Pescador pé E 60° q530-532 (pior 530) rasteira · luta 23
+DOBRADO Pescador pé E 60° q438-440 (pior 438) rasteira · luta 23
+DOBRADO Pescador pé E 60° q346-348 (pior 346) rasteira · luta 23
+DOBRADO Pescador pé E 60° q636-638 (pior 636) rasteira · luta 47
+DOBRADO Pescador pé E 60° q421-423 (pior 421) rasteira · luta 47
+DOBRADO Pescador pé D 60° q285-285 (pior 285) baixo · luta 23
+DOBRADO Melchior pé D 60° q788-798 (pior 796) dano · luta 11
+DOBRADO Melchior pé D 60° q716-726 (pior 724) dano · luta 23
+DOBRADO Melchior pé D 64° q494-499 (pior 497) agarrado · luta 47
+DOBRADO Melchior pé D 64° q263-268 (pior 266) agarrado · luta 47
+DOBRADO Melchior pé D 64° q364-369 (pior 367) agarrado · luta 11
+DOBRADO Melchior pé D 64° q948-953 (pior 951) agarrado · luta 11
+DOBRADO Melchior pé D 65° q196-198 (pior 197) estoca · luta 47
+DOBRADO Melchior pé D 67° q595-604 (pior 595) dano · luta 47
+DOBRADO Melchior pé D 67° q494-499 (pior 496) dano · luta 23
+DOBRADO Melchior pé D 67° q380-389 (pior 385) dano · luta 47
+DOBRADO Melchior pé D 67° q397-406 (pior 397) dano · luta 23
+DOBRADO Melchior pé D 69° q546-549 (pior 547) surpresa · luta 11
+DOBRADO Melchior pé D 69° q82-85 (pior 83) surpresa · luta 11
+DOBRADO Melchior pé D 69° q82-85 (pior 83) surpresa · luta 23
+DOBRADO Melchior pé D 69° q82-85 (pior 83) surpresa · luta 47
+DOBRADO Melchior pé D 71° q669-671 (pior 671) cometa · luta 23
+DOBRADO Melchior pé D 72° q504-505 (pior 504) dano · luta 23
+DOBRADO Melchior pé D 72° q395-396 (pior 395) dano · luta 47
+DOBRADO Melchior pé D 72° q412-413 (pior 412) dano · luta 23
+DOBRADO Melchior pé D 72° q610-611 (pior 610) dano · luta 47
+DOBRADO Melchior pé D 72° q249-249 (pior 249) gancho · luta 47
+138 trechos com o tornozelo além do que uma pessoa dobra, 43 na demo

@@ -1,0 +1,17 @@
+{
+  "name": "duelo-em-ponta-negra",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jogo de luta 3D no navegador: um pescador contra o Rei Mago Melchior na praia de Ponta Negra, em Natal.",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "scripts": {
+    "montar": "node montar.mjs",
+    "regua": "bash ciclo/regua.sh local"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "three": "^0.188.0"
+  }
+}

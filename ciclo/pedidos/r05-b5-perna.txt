@@ -1,0 +1,16 @@
+limite do pé apoiado em relação ao joelho -41 46
+limite em guarda: pé×joelho [ -25, 27 ] pé×bacia [ -16, 54 ]
+Melchior pé D -8° do joelho, 56° da bacia q0-0 (pior 0) base
+Melchior pé D -51° do joelho, 50° da bacia q163-163 (pior 163) levantar
+Melchior pé D -10° do joelho, 56° da bacia q258-259 (pior 258) base
+Melchior pé D 0° do joelho, 61° da bacia q312-316 (pior 312) base
+Melchior pé D -51° do joelho, 50° da bacia q384-384 (pior 384) levantar
+Melchior pé D -51° do joelho, 50° da bacia q647-647 (pior 647) levantar
+Melchior pé D 2° do joelho, 55° da bacia q720-720 (pior 720) base
+Melchior pé D -1° do joelho, 55° da bacia q823-825 (pior 824) base
+Melchior pé D -51° do joelho, 50° da bacia q995-995 (pior 995) levantar
+Melchior pé D 1° do joelho, 54° da bacia q1166-1167 (pior 1166) base
+Melchior pé D -5° do joelho, 54° da bacia q1201-1202 (pior 1201) base
+Pescador pé E -41° do joelho, 14° da bacia q686-686 (pior 686) defesa
+Pescador pé E -30° do joelho, 34° da bacia q1027-1029 (pior 1028) base
+Pescador pé D 31° do joelho, 41° da bacia q1070-1071 (pior 1071) base

@@ -1,0 +1,343 @@
+ATRAVESSA Pescador mão E em mão D q52-75 (24 quadros) devolucao
+ATRAVESSA Pescador mão E em mão D q875-898 (24 quadros) devolucao
+ATRAVESSA Pescador mão D em mão E q52-73 (22 quadros) devolucao
+ATRAVESSA Pescador mão D em coxa D q226-247 (22 quadros) dano
+ATRAVESSA Pescador mão D em mão E q875-896 (22 quadros) devolucao
+ATRAVESSA Pescador mão D em tronco q228-246 (18 quadros) dano
+ATRAVESSA Melchior canela D em canela E q580-595 (16 quadros) agarrado/dano
+ATRAVESSA Pescador mão E em mão D q81-94 (14 quadros) devolucao
+ATRAVESSA Pescador mão E em mão D q904-917 (14 quadros) devolucao
+ATRAVESSA Pescador mão D em coxa D q209-221 (13 quadros) dano
+ATRAVESSA Melchior canela E em canela D q582-593 (12 quadros) agarrado/dano
+ATRAVESSA Pescador mão D em coxa D q780-791 (12 quadros) dano
+ATRAVESSA Melchior cetro em cabeça q1281-1292 (12 quadros) dano
+ATRAVESSA Pescador mão D em mão E q1289-1299 (11 quadros) especial
+ATRAVESSA Pescador mão D em mão E q127-135 (9 quadros) devolucao
+ATRAVESSA Pescador mão E em mão D q127-135 (9 quadros) devolucao
+ATRAVESSA Pescador mão D em mão E q955-963 (9 quadros) devolucao
+ATRAVESSA Pescador mão E em mão D q955-963 (9 quadros) devolucao
+ATRAVESSA Pescador mão D em coxa D q1106-1115 (9 quadros) dano
+ATRAVESSA Pescador antebraço E em canela E q1108-1116 (9 quadros) dano
+ATRAVESSA Pescador mão E em mão D q1291-1299 (9 quadros) especial
+ATRAVESSA Pescador mão E em coxa E q731-738 (8 quadros) levantar
+ATRAVESSA Pescador mão E em coxa E q830-837 (8 quadros) levantar
+ATRAVESSA Pescador mão E em tronco q1096-1103 (8 quadros) dano
+ATRAVESSA Pescador mão E em coxa E q1182-1189 (8 quadros) levantar
+ATRAVESSA Pescador mão D em mão E q84-90 (7 quadros) devolucao
+ATRAVESSA Pescador mão D em mão E q907-913 (7 quadros) devolucao
+ATRAVESSA Pescador mão D em mão E q1250-1255 (6 quadros) especial
+ATRAVESSA Pescador mão E em mão D q1250-1255 (6 quadros) especial
+ATRAVESSA Melchior cetro em coxa D q1251-1255 (5 quadros) dano
+ATRAVESSA Pescador mão D em mão E q1260-1264 (5 quadros) especial
+ATRAVESSA Pescador mão D em mão E q99-102 (4 quadros) devolucao
+ATRAVESSA Pescador mão E em mão D q99-102 (4 quadros) devolucao
+ATRAVESSA Melchior cetro em canela D q157-160 (4 quadros) caido
+ATRAVESSA Melchior cetro em canela D q378-381 (4 quadros) caido
+ATRAVESSA Melchior cetro em canela D q641-644 (4 quadros) caido
+ATRAVESSA Pescador mão D em mão E q922-925 (4 quadros) devolucao
+ATRAVESSA Pescador mão E em mão D q922-925 (4 quadros) devolucao
+ATRAVESSA Melchior cetro em canela D q989-992 (4 quadros) caido
+ATRAVESSA Pescador mão E em mão D q1260-1263 (4 quadros) especial
+ATRAVESSA Melchior cetro em coxa D q1271-1274 (4 quadros) dano
+ATRAVESSA Pescador antebraço E em mão D q52-54 (3 quadros) devolucao
+ATRAVESSA Melchior mão D em canela D q158-160 (3 quadros) caido
+ATRAVESSA Pescador mão D em coxa D q298-300 (3 quadros) dano
+ATRAVESSA Melchior mão D em canela D q379-381 (3 quadros) caido
+ATRAVESSA Melchior cetro em coxa D q527-530 (3 quadros) cometa
+ATRAVESSA Melchior mão D em canela D q642-644 (3 quadros) caido
+ATRAVESSA Melchior cetro em canela E q703-705 (3 quadros) varrida
+ATRAVESSA Pescador antebraço E em mão D q875-877 (3 quadros) devolucao
+ATRAVESSA Melchior mão D em canela D q990-992 (3 quadros) caido
+ATRAVESSA Pescador mão D em canela D q1113-1115 (3 quadros) dano
+ATRAVESSA Melchior mão E em coxa E q1180-1182 (3 quadros) base
+ATRAVESSA Pescador mão E em canela E q1185-1187 (3 quadros) levantar
+ATRAVESSA Melchior mão E em coxa E q1248-1250 (3 quadros) base
+ATRAVESSA Pescador mão D em mão E q1277-1279 (3 quadros) especial
+ATRAVESSA Pescador canela D em canela E q75-77 (2 quadros) devolucao
+ATRAVESSA Pescador canela E em canela D q76-77 (2 quadros) devolucao
+ATRAVESSA Melchior mão E em coxa E q160-161 (2 quadros) caido
+ATRAVESSA Melchior cetro em coxa D q160-161 (2 quadros) caido
+ATRAVESSA Melchior mão E em coxa E q170-171 (2 quadros) levantar
+ATRAVESSA Melchior mão D em mão E q198-199 (2 quadros) estoca
+ATRAVESSA Melchior mão E em mão D q198-199 (2 quadros) estoca
+ATRAVESSA Pescador mão D em canela D q333-334 (2 quadros) rasteira
+ATRAVESSA Melchior mão E em coxa E q381-382 (2 quadros) caido
+ATRAVESSA Melchior cetro em coxa D q381-382 (2 quadros) caido
+ATRAVESSA Melchior mão E em coxa E q391-392 (2 quadros) levantar
+ATRAVESSA Melchior mão D em mão E q519-520 (2 quadros) cometa
+ATRAVESSA Melchior mão E em mão D q519-520 (2 quadros) cometa
+ATRAVESSA Melchior mão E em coxa E q644-645 (2 quadros) caido
+ATRAVESSA Melchior cetro em coxa D q644-645 (2 quadros) caido
+ATRAVESSA Melchior mão E em coxa E q654-655 (2 quadros) levantar
+ATRAVESSA Melchior cetro em canela E q699-700 (2 quadros) varrida
+ATRAVESSA Melchior mão D em coxa D q705-706 (2 quadros) varrida
+ATRAVESSA Pescador mão E em canela E q734-735 (2 quadros) levantar
+ATRAVESSA Melchior mão D em mão E q804-805 (2 quadros) astro
+ATRAVESSA Melchior mão E em mão D q804-805 (2 quadros) astro
+ATRAVESSA Pescador mão E em canela E q833-834 (2 quadros) levantar
+ATRAVESSA Pescador canela D em canela E q898-900 (2 quadros) devolucao
+ATRAVESSA Pescador canela E em canela D q899-900 (2 quadros) devolucao
+ATRAVESSA Melchior mão E em coxa E q992-993 (2 quadros) caido
+ATRAVESSA Melchior cetro em coxa D q992-993 (2 quadros) caido
+ATRAVESSA Melchior mão E em coxa E q1002-1003 (2 quadros) levantar
+ATRAVESSA Melchior mão D em mão E q1138-1139 (2 quadros) cometa
+ATRAVESSA Melchior mão E em mão D q1138-1139 (2 quadros) cometa
+ATRAVESSA Melchior cetro em coxa D q1260-1261 (2 quadros) dano
+ATRAVESSA Melchior mão E em coxa E q12-12 (1 quadros) base
+ATRAVESSA Pescador mão D em tronco q28-28 (1 quadros) tarrafa
+ATRAVESSA Pescador mão D em coxa D q28-28 (1 quadros) tarrafa
+ATRAVESSA Pescador mão D em coxa D q38-38 (1 quadros) tarrafa
+ATRAVESSA Melchior cetro em pé D q157-157 (1 quadros) caido
+ATRAVESSA Melchior mão D em mão E q192-192 (1 quadros) estoca
+ATRAVESSA Melchior mão E em mão D q192-192 (1 quadros) estoca
+ATRAVESSA Melchior mão E em coxa E q274-274 (1 quadros) gancho
+ATRAVESSA Pescador mão E em coxa E q297-297 (1 quadros) dano
+ATRAVESSA Pescador mão D em coxa D q331-331 (1 quadros) rasteira
+ATRAVESSA Pescador mão D em pé D q334-334 (1 quadros) rasteira
+ATRAVESSA Melchior cetro em pé D q378-378 (1 quadros) caido
+ATRAVESSA Melchior mão D em mão E q507-507 (1 quadros) cometa
+ATRAVESSA Melchior cetro em pé D q641-641 (1 quadros) caido
+ATRAVESSA Melchior mão D em mão E q673-673 (1 quadros) varrida
+ATRAVESSA Melchior mão E em mão D q673-673 (1 quadros) varrida
+ATRAVESSA Melchior cetro em pé E q699-699 (1 quadros) varrida
+ATRAVESSA Melchior cetro em coxa D q705-705 (1 quadros) varrida
+ATRAVESSA Melchior mão E em coxa E q710-710 (1 quadros) varrida
+ATRAVESSA Melchior antebraço E em cabeça q776-776 (1 quadros) astro
+ATRAVESSA Pescador mão D em tronco q852-852 (1 quadros) tarrafa
+ATRAVESSA Pescador mão D em coxa D q852-852 (1 quadros) tarrafa
+ATRAVESSA Pescador mão D em coxa D q862-862 (1 quadros) tarrafa
+ATRAVESSA Melchior cetro em pé D q989-989 (1 quadros) caido
+ATRAVESSA Pescador mão D em coxa D q1119-1119 (1 quadros) dano
+ATRAVESSA Melchior mão D em mão E q1119-1119 (1 quadros) cometa
+ATRAVESSA Pescador mão E em canela E q1180-1180 (1 quadros) levantar
+ATRAVESSA Pescador mão E em mão D q1277-1277 (1 quadros) especial
+ATRAVESSA Melchior cetro em coxa D q685-709 (25 quadros) dano · luta 23
+ATRAVESSA Pescador mão E em mão D q52-75 (24 quadros) devolucao · luta 11
+ATRAVESSA Pescador mão E em mão D q516-539 (24 quadros) devolucao · luta 11
+ATRAVESSA Pescador mão E em mão D q52-75 (24 quadros) devolucao · luta 23
+ATRAVESSA Pescador mão E em mão D q52-75 (24 quadros) devolucao · luta 47
+ATRAVESSA Melchior canela D em canela E q275-297 (23 quadros) agarrado/dano · luta 47
+ATRAVESSA Pescador mão D em mão E q52-73 (22 quadros) devolucao · luta 11
+ATRAVESSA Pescador mão D em mão E q516-537 (22 quadros) devolucao · luta 11
+ATRAVESSA Pescador mão D em mão E q52-73 (22 quadros) devolucao · luta 23
+ATRAVESSA Pescador mão D em mão E q52-73 (22 quadros) devolucao · luta 47
+ATRAVESSA Melchior canela E em canela D q277-293 (17 quadros) agarrado/dano · luta 47
+ATRAVESSA Melchior canela D em canela E q376-391 (16 quadros) agarrado/dano · luta 11
+ATRAVESSA Melchior canela D em canela E q506-521 (16 quadros) agarrado/dano · luta 47
+ATRAVESSA Pescador mão E em mão D q81-94 (14 quadros) devolucao · luta 11
+ATRAVESSA Pescador mão E em mão D q545-558 (14 quadros) devolucao · luta 11
+ATRAVESSA Pescador mão E em mão D q81-94 (14 quadros) devolucao · luta 23
+ATRAVESSA Pescador mão E em mão D q81-94 (14 quadros) devolucao · luta 47
+ATRAVESSA Melchior canela E em canela D q378-389 (12 quadros) agarrado/dano · luta 11
+ATRAVESSA Melchior cetro em cabeça q788-799 (12 quadros) dano · luta 11
+ATRAVESSA Pescador mão E em coxa E q231-242 (12 quadros) dano · luta 23
+ATRAVESSA Melchior canela E em canela D q508-519 (12 quadros) agarrado/dano · luta 47
+ATRAVESSA Pescador mão D em mão E q796-806 (11 quadros) especial · luta 11
+ATRAVESSA Melchior cetro em cabeça q716-726 (11 quadros) dano · luta 23
+ATRAVESSA Pescador mão D em mão E q671-680 (10 quadros) especial · luta 23
+ATRAVESSA Pescador mão E em mão D q671-680 (10 quadros) especial · luta 23
+ATRAVESSA Pescador mão D em mão E q689-698 (10 quadros) especial · luta 23
+ATRAVESSA Pescador mão D em mão E q725-734 (10 quadros) especial · luta 23
+ATRAVESSA Pescador mão D em mão E q779-788 (10 quadros) especial · luta 47
+ATRAVESSA Pescador mão D em mão E q127-135 (9 quadros) devolucao · luta 11
+ATRAVESSA Pescador mão E em mão D q127-135 (9 quadros) devolucao · luta 11
+ATRAVESSA Pescador mão D em mão E q596-604 (9 quadros) devolucao · luta 11
+ATRAVESSA Pescador mão E em mão D q596-604 (9 quadros) devolucao · luta 11
+ATRAVESSA Pescador mão E em mão D q798-806 (9 quadros) especial · luta 11
+ATRAVESSA Pescador mão D em mão E q127-135 (9 quadros) devolucao · luta 23
+ATRAVESSA Pescador mão E em mão D q127-135 (9 quadros) devolucao · luta 23
+ATRAVESSA Melchior antebraço E em coxa E q291-299 (9 quadros) dano · luta 23
+ATRAVESSA Melchior cetro em cabeça q672-680 (9 quadros) dano · luta 23
+ATRAVESSA Pescador mão E em mão D q726-734 (9 quadros) especial · luta 23
+ATRAVESSA Pescador mão D em mão E q127-135 (9 quadros) devolucao · luta 47
+ATRAVESSA Pescador mão E em mão D q127-135 (9 quadros) devolucao · luta 47
+ATRAVESSA Pescador mão D em coxa D q204-213 (9 quadros) dano · luta 47
+ATRAVESSA Melchior mão D em mão E q473-481 (9 quadros) defesa · luta 47
+ATRAVESSA Pescador mão E em mão D q780-788 (9 quadros) especial · luta 47
+ATRAVESSA Pescador mão E em coxa E q272-279 (8 quadros) levantar · luta 11
+ATRAVESSA Pescador mão E em mão D q689-696 (8 quadros) especial · luta 23
+ATRAVESSA Pescador mão D em mão E q84-90 (7 quadros) devolucao · luta 11
+ATRAVESSA Pescador mão D em mão E q84-90 (7 quadros) devolucao · luta 23
+ATRAVESSA Pescador mão D em mão E q84-90 (7 quadros) devolucao · luta 47
+ATRAVESSA Pescador mão D em tronco q204-210 (7 quadros) dano · luta 47
+ATRAVESSA Pescador mão D em mão E q757-762 (6 quadros) especial · luta 11
+ATRAVESSA Pescador mão E em mão D q757-762 (6 quadros) especial · luta 11
+ATRAVESSA Pescador mão E em coxa E q212-218 (6 quadros) dano · luta 47
+ATRAVESSA Pescador mão D em mão E q734-739 (6 quadros) especial · luta 47
+ATRAVESSA Pescador mão E em mão D q734-739 (6 quadros) especial · luta 47
+ATRAVESSA Pescador mão D em mão E q549-553 (5 quadros) devolucao · luta 11
+ATRAVESSA Melchior cetro em coxa D q758-762 (5 quadros) dano · luta 11
+ATRAVESSA Pescador mão D em mão E q767-771 (5 quadros) especial · luta 11
+ATRAVESSA Melchior mão E em coxa E q489-493 (5 quadros) dano · luta 23
+ATRAVESSA Melchior cetro em coxa D q735-739 (5 quadros) dano · luta 47
+ATRAVESSA Pescador mão D em mão E q744-748 (5 quadros) especial · luta 47
+ATRAVESSA Pescador mão D em mão E q99-102 (4 quadros) devolucao · luta 11
+ATRAVESSA Pescador mão E em mão D q99-102 (4 quadros) devolucao · luta 11
+ATRAVESSA Melchior cetro em canela D q157-160 (4 quadros) caido · luta 11
+ATRAVESSA Melchior cetro em canela D q437-440 (4 quadros) caido · luta 11
+ATRAVESSA Pescador mão D em mão E q563-566 (4 quadros) devolucao · luta 11
+ATRAVESSA Pescador mão E em mão D q563-566 (4 quadros) devolucao · luta 11
+ATRAVESSA Melchior cetro em canela D q625-628 (4 quadros) caido · luta 11
+ATRAVESSA Pescador mão E em mão D q767-770 (4 quadros) especial · luta 11
+ATRAVESSA Melchior cetro em coxa D q778-781 (4 quadros) dano · luta 11
+ATRAVESSA Melchior cetro em canela D q865-868 (4 quadros) caido · luta 11
+ATRAVESSA Pescador mão D em mão E q99-102 (4 quadros) devolucao · luta 23
+ATRAVESSA Pescador mão E em mão D q99-102 (4 quadros) devolucao · luta 23
+ATRAVESSA Melchior cetro em canela D q157-160 (4 quadros) caido · luta 23
+ATRAVESSA Melchior mão E em coxa E q194-197 (4 quadros) base · luta 23
+ATRAVESSA Melchior cetro em canela D q365-368 (4 quadros) caido · luta 23
+ATRAVESSA Melchior cetro em canela D q457-460 (4 quadros) caido · luta 23
+ATRAVESSA Melchior cetro em canela D q549-552 (4 quadros) caido · luta 23
+ATRAVESSA Pescador mão D em mão E q99-102 (4 quadros) devolucao · luta 47
+ATRAVESSA Pescador mão E em mão D q99-102 (4 quadros) devolucao · luta 47
+ATRAVESSA Melchior cetro em canela D q157-160 (4 quadros) caido · luta 47
+ATRAVESSA Melchior cetro em canela D q350-353 (4 quadros) caido · luta 47
+ATRAVESSA Melchior cetro em canela D q440-443 (4 quadros) caido · luta 47
+ATRAVESSA Melchior cetro em canela D q567-570 (4 quadros) caido · luta 47
+ATRAVESSA Melchior cetro em canela D q655-658 (4 quadros) caido · luta 47
+ATRAVESSA Pescador mão E em mão D q744-747 (4 quadros) especial · luta 47
+ATRAVESSA Pescador antebraço E em mão D q52-54 (3 quadros) devolucao · luta 11
+ATRAVESSA Melchior mão D em canela D q158-160 (3 quadros) caido · luta 11
+ATRAVESSA Pescador mão E em canela E q275-277 (3 quadros) levantar · luta 11
+ATRAVESSA Melchior mão D em canela D q438-440 (3 quadros) caido · luta 11
+ATRAVESSA Pescador antebraço E em mão D q516-518 (3 quadros) devolucao · luta 11
+ATRAVESSA Melchior mão D em canela D q626-628 (3 quadros) caido · luta 11
+ATRAVESSA Pescador mão D em mão E q784-786 (3 quadros) especial · luta 11
+ATRAVESSA Melchior mão D em canela D q866-868 (3 quadros) caido · luta 11
+ATRAVESSA Melchior canela D em canela E q960-962 (3 quadros) agarrado · luta 11
+ATRAVESSA Pescador antebraço E em mão D q52-54 (3 quadros) devolucao · luta 23
+ATRAVESSA Melchior mão D em canela D q158-160 (3 quadros) caido · luta 23
+ATRAVESSA Pescador mão D em coxa D q253-256 (3 quadros) dano · luta 23
+ATRAVESSA Melchior mão D em canela D q366-368 (3 quadros) caido · luta 23
+ATRAVESSA Melchior mão D em canela D q458-460 (3 quadros) caido · luta 23
+ATRAVESSA Melchior mão D em canela D q550-552 (3 quadros) caido · luta 23
+ATRAVESSA Pescador mão D em mão E q712-714 (3 quadros) especial · luta 23
+ATRAVESSA Pescador antebraço E em mão D q52-54 (3 quadros) devolucao · luta 47
+ATRAVESSA Melchior mão D em canela D q158-160 (3 quadros) caido · luta 47
+ATRAVESSA Melchior mão D em canela D q351-353 (3 quadros) caido · luta 47
+ATRAVESSA Melchior mão D em canela D q441-443 (3 quadros) caido · luta 47
+ATRAVESSA Melchior mão D em canela D q568-570 (3 quadros) caido · luta 47
+ATRAVESSA Melchior mão D em canela D q656-658 (3 quadros) caido · luta 47
+ATRAVESSA Pescador mão D em mão E q770-772 (3 quadros) especial · luta 47
+ATRAVESSA Pescador canela D em canela E q75-77 (2 quadros) devolucao · luta 11
+ATRAVESSA Pescador canela E em canela D q76-77 (2 quadros) devolucao · luta 11
+ATRAVESSA Melchior mão E em coxa E q160-161 (2 quadros) caido · luta 11
+ATRAVESSA Melchior cetro em coxa D q160-161 (2 quadros) caido · luta 11
+ATRAVESSA Melchior mão E em coxa E q170-171 (2 quadros) levantar · luta 11
+ATRAVESSA Melchior mão D em mão E q196-197 (2 quadros) estoca · luta 11
+ATRAVESSA Melchior mão E em mão D q196-197 (2 quadros) estoca · luta 11
+ATRAVESSA Melchior mão D em mão E q334-335 (2 quadros) astro · luta 11
+ATRAVESSA Melchior mão E em mão D q334-335 (2 quadros) astro · luta 11
+ATRAVESSA Melchior mão E em coxa E q440-441 (2 quadros) caido · luta 11
+ATRAVESSA Melchior cetro em coxa D q440-441 (2 quadros) caido · luta 11
+ATRAVESSA Melchior mão E em coxa E q450-451 (2 quadros) levantar · luta 11
+ATRAVESSA Pescador canela D em canela E q539-541 (2 quadros) devolucao · luta 11
+ATRAVESSA Pescador canela E em canela D q540-541 (2 quadros) devolucao · luta 11
+ATRAVESSA Melchior mão E em coxa E q628-629 (2 quadros) caido · luta 11
+ATRAVESSA Melchior cetro em coxa D q628-629 (2 quadros) caido · luta 11
+ATRAVESSA Melchior mão E em coxa E q638-639 (2 quadros) levantar · luta 11
+ATRAVESSA Melchior mão D em mão E q743-744 (2 quadros) astro · luta 11
+ATRAVESSA Melchior mão E em mão D q743-744 (2 quadros) astro · luta 11
+ATRAVESSA Melchior cetro em coxa D q767-768 (2 quadros) dano · luta 11
+ATRAVESSA Melchior mão E em coxa E q868-869 (2 quadros) caido · luta 11
+ATRAVESSA Melchior cetro em coxa D q868-869 (2 quadros) caido · luta 11
+ATRAVESSA Melchior mão E em coxa E q878-879 (2 quadros) levantar · luta 11
+ATRAVESSA Pescador canela D em canela E q75-77 (2 quadros) devolucao · luta 23
+ATRAVESSA Pescador canela E em canela D q76-77 (2 quadros) devolucao · luta 23
+ATRAVESSA Melchior mão E em coxa E q160-161 (2 quadros) caido · luta 23
+ATRAVESSA Melchior cetro em coxa D q160-161 (2 quadros) caido · luta 23
+ATRAVESSA Melchior mão E em coxa E q170-171 (2 quadros) levantar · luta 23
+ATRAVESSA Pescador mão E em coxa E q249-250 (2 quadros) dano · luta 23
+ATRAVESSA Pescador mão D em coxa D q316-317 (2 quadros) rasteira · luta 23
+ATRAVESSA Pescador mão D em canela D q320-321 (2 quadros) rasteira · luta 23
+ATRAVESSA Melchior mão E em coxa E q368-369 (2 quadros) caido · luta 23
+ATRAVESSA Melchior cetro em coxa D q368-369 (2 quadros) caido · luta 23
+ATRAVESSA Melchior mão E em coxa E q378-379 (2 quadros) levantar · luta 23
+ATRAVESSA Melchior mão E em coxa E q460-461 (2 quadros) caido · luta 23
+ATRAVESSA Melchior cetro em coxa D q460-461 (2 quadros) caido · luta 23
+ATRAVESSA Melchior mão E em coxa E q470-471 (2 quadros) levantar · luta 23
+ATRAVESSA Pescador mão D em coxa D q502-503 (2 quadros) rasteira · luta 23
+ATRAVESSA Melchior mão E em coxa E q552-553 (2 quadros) caido · luta 23
+ATRAVESSA Melchior cetro em coxa D q552-553 (2 quadros) caido · luta 23
+ATRAVESSA Melchior mão E em coxa E q562-563 (2 quadros) levantar · luta 23
+ATRAVESSA Pescador canela D em canela E q75-77 (2 quadros) devolucao · luta 47
+ATRAVESSA Pescador canela E em canela D q76-77 (2 quadros) devolucao · luta 47
+ATRAVESSA Melchior mão E em coxa E q160-161 (2 quadros) caido · luta 47
+ATRAVESSA Melchior cetro em coxa D q160-161 (2 quadros) caido · luta 47
+ATRAVESSA Melchior mão E em coxa E q170-171 (2 quadros) levantar · luta 47
+ATRAVESSA Melchior mão D em mão E q193-194 (2 quadros) estoca · luta 47
+ATRAVESSA Melchior mão E em mão D q193-194 (2 quadros) estoca · luta 47
+ATRAVESSA Pescador mão D em coxa D q219-220 (2 quadros) dano · luta 47
+ATRAVESSA Melchior mão E em coxa E q353-354 (2 quadros) caido · luta 47
+ATRAVESSA Melchior cetro em coxa D q353-354 (2 quadros) caido · luta 47
+ATRAVESSA Melchior mão E em coxa E q363-364 (2 quadros) levantar · luta 47
+ATRAVESSA Pescador mão D em canela D q395-396 (2 quadros) rasteira · luta 47
+ATRAVESSA Melchior mão E em coxa E q443-444 (2 quadros) caido · luta 47
+ATRAVESSA Melchior cetro em coxa D q443-444 (2 quadros) caido · luta 47
+ATRAVESSA Melchior mão E em coxa E q453-454 (2 quadros) levantar · luta 47
+ATRAVESSA Melchior mão E em coxa E q570-571 (2 quadros) caido · luta 47
+ATRAVESSA Melchior cetro em coxa D q570-571 (2 quadros) caido · luta 47
+ATRAVESSA Melchior mão E em coxa E q580-581 (2 quadros) levantar · luta 47
+ATRAVESSA Pescador mão D em canela D q610-611 (2 quadros) rasteira · luta 47
+ATRAVESSA Melchior mão E em coxa E q658-659 (2 quadros) caido · luta 47
+ATRAVESSA Melchior cetro em coxa D q658-659 (2 quadros) caido · luta 47
+ATRAVESSA Melchior mão E em coxa E q668-669 (2 quadros) levantar · luta 47
+ATRAVESSA Melchior mão E em coxa E q12-12 (1 quadros) base · luta 11
+ATRAVESSA Pescador mão D em tronco q28-28 (1 quadros) tarrafa · luta 11
+ATRAVESSA Pescador mão D em coxa D q28-28 (1 quadros) tarrafa · luta 11
+ATRAVESSA Pescador mão D em coxa D q38-38 (1 quadros) tarrafa · luta 11
+ATRAVESSA Melchior cetro em pé D q157-157 (1 quadros) caido · luta 11
+ATRAVESSA Melchior mão E em coxa E q187-187 (1 quadros) estoca · luta 11
+ATRAVESSA Melchior mão D em mão E q190-190 (1 quadros) estoca · luta 11
+ATRAVESSA Melchior mão E em mão D q190-190 (1 quadros) estoca · luta 11
+ATRAVESSA Pescador mão E em canela E q270-270 (1 quadros) levantar · luta 11
+ATRAVESSA Melchior antebraço E em cabeça q310-310 (1 quadros) astro · luta 11
+ATRAVESSA Melchior cetro em pé D q437-437 (1 quadros) caido · luta 11
+ATRAVESSA Pescador mão D em tronco q468-468 (1 quadros) tarrafa · luta 11
+ATRAVESSA Pescador mão D em coxa D q478-478 (1 quadros) tarrafa · luta 11
+ATRAVESSA Melchior cetro em pé D q625-625 (1 quadros) caido · luta 11
+ATRAVESSA Melchior antebraço E em cabeça q679-679 (1 quadros) astro · luta 11
+ATRAVESSA Pescador mão E em mão D q784-784 (1 quadros) especial · luta 11
+ATRAVESSA Melchior cetro em coxa D q801-801 (1 quadros) dano · luta 11
+ATRAVESSA Melchior cetro em pé D q865-865 (1 quadros) caido · luta 11
+ATRAVESSA Melchior canela E em canela D q962-962 (1 quadros) agarrado · luta 11
+ATRAVESSA Melchior mão E em coxa E q12-12 (1 quadros) base · luta 23
+ATRAVESSA Pescador mão D em tronco q28-28 (1 quadros) tarrafa · luta 23
+ATRAVESSA Pescador mão D em coxa D q28-28 (1 quadros) tarrafa · luta 23
+ATRAVESSA Pescador mão D em coxa D q38-38 (1 quadros) tarrafa · luta 23
+ATRAVESSA Melchior cetro em pé D q157-157 (1 quadros) caido · luta 23
+ATRAVESSA Melchior mão D em mão E q278-278 (1 quadros) varrida · luta 23
+ATRAVESSA Melchior mão E em mão D q278-278 (1 quadros) varrida · luta 23
+ATRAVESSA Pescador mão D em pé D q321-321 (1 quadros) rasteira · luta 23
+ATRAVESSA Melchior mão D em coxa D q324-324 (1 quadros) dano · luta 23
+ATRAVESSA Melchior cetro em pé D q365-365 (1 quadros) caido · luta 23
+ATRAVESSA Pescador mão D em coxa D q410-410 (1 quadros) rasteira · luta 23
+ATRAVESSA Pescador mão D em pé D q413-413 (1 quadros) rasteira · luta 23
+ATRAVESSA Pescador mão D em canela D q413-413 (1 quadros) rasteira · luta 23
+ATRAVESSA Melchior cetro em pé D q457-457 (1 quadros) caido · luta 23
+ATRAVESSA Pescador mão D em pé D q505-505 (1 quadros) rasteira · luta 23
+ATRAVESSA Pescador mão D em canela D q505-505 (1 quadros) rasteira · luta 23
+ATRAVESSA Melchior cetro em pé D q549-549 (1 quadros) caido · luta 23
+ATRAVESSA Pescador mão E em mão D q712-712 (1 quadros) especial · luta 23
+ATRAVESSA Melchior cetro em coxa D q729-729 (1 quadros) dano · luta 23
+ATRAVESSA Melchior cetro em antebraço D q752-752 (1 quadros) nocaute · luta 23
+ATRAVESSA Melchior mão E em coxa E q12-12 (1 quadros) base · luta 47
+ATRAVESSA Pescador mão D em tronco q28-28 (1 quadros) tarrafa · luta 47
+ATRAVESSA Pescador mão D em coxa D q28-28 (1 quadros) tarrafa · luta 47
+ATRAVESSA Pescador mão D em coxa D q38-38 (1 quadros) tarrafa · luta 47
+ATRAVESSA Melchior cetro em pé D q157-157 (1 quadros) caido · luta 47
+ATRAVESSA Melchior mão D em mão E q187-187 (1 quadros) estoca · luta 47
+ATRAVESSA Melchior mão E em mão D q187-187 (1 quadros) estoca · luta 47
+ATRAVESSA Melchior cetro em pé D q350-350 (1 quadros) caido · luta 47
+ATRAVESSA Pescador mão D em coxa D q393-393 (1 quadros) rasteira · luta 47
+ATRAVESSA Pescador mão D em pé D q396-396 (1 quadros) rasteira · luta 47
+ATRAVESSA Melchior cetro em pé D q440-440 (1 quadros) caido · luta 47
+ATRAVESSA Melchior cetro em pé D q567-567 (1 quadros) caido · luta 47
+ATRAVESSA Pescador mão D em coxa D q608-608 (1 quadros) rasteira · luta 47
+ATRAVESSA Pescador mão D em pé D q611-611 (1 quadros) rasteira · luta 47
+ATRAVESSA Melchior cetro em pé D q655-655 (1 quadros) caido · luta 47
+ATRAVESSA Melchior mão D em coxa D q744-744 (1 quadros) dano · luta 47
+ATRAVESSA Melchior cetro em coxa D q744-744 (1 quadros) dano · luta 47
+ATRAVESSA Melchior cetro em antebraço D q766-766 (1 quadros) nocaute · luta 47
+ATRAVESSA Pescador mão E em mão D q770-770 (1 quadros) especial · luta 47
+342 trechos com o corpo atravessando o próprio corpo, 113 na demo

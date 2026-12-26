@@ -1,0 +1,123 @@
+QUEBRADO Pescador braço D torção -176° (48° além do limite), a 57° da pessoa mais próxima q508-527 (pior 526) rasteira · luta 23
+QUEBRADO Pescador braço D torção -176° (47° além do limite), a 56° da pessoa mais próxima q326-343 (pior 339) rasteira · luta 23
+QUEBRADO Melchior perna E torção -125° (47° além do limite), a 36° da pessoa mais próxima q716-725 (pior 716) dano · luta 23
+QUEBRADO Pescador braço D torção -176° (47° além do limite), a 56° da pessoa mais próxima q418-435 (pior 431) rasteira · luta 23
+QUEBRADO Pescador braço D torção -176° (47° além do limite), a 56° da pessoa mais próxima q401-418 (pior 414) rasteira · luta 47
+QUEBRADO Pescador braço D torção -175° (46° além do limite), a 56° da pessoa mais próxima q616-633 (pior 629) rasteira · luta 47
+QUEBRADO Pescador braço D torção -175° (46° além do limite), a 56° da pessoa mais próxima q339-356 (pior 352) rasteira
+QUEBRADO Melchior braço E torção 177° (35° além do limite), a 47° da pessoa mais próxima q496-516 (pior 516) chuva/surpresa · luta 11
+QUEBRADO Melchior braço E torção 177° (35° além do limite), a 40° da pessoa mais próxima q855-875 (pior 875) chuva/surpresa
+QUEBRADO Melchior braço E torção 177° (35° além do limite), a 32° da pessoa mais próxima q31-46 (pior 32) chuva
+QUEBRADO Melchior braço E torção 177° (35° além do limite), a 32° da pessoa mais próxima q31-46 (pior 32) chuva · luta 11
+QUEBRADO Melchior braço E torção 177° (35° além do limite), a 32° da pessoa mais próxima q31-46 (pior 32) chuva · luta 23
+QUEBRADO Melchior braço E torção 177° (35° além do limite), a 32° da pessoa mais próxima q31-46 (pior 32) chuva · luta 47
+QUEBRADO Melchior perna E torção 92° (35° além do limite), a 41° da pessoa mais próxima q1281-1290 (pior 1281) dano
+QUEBRADO Melchior perna E torção 92° (34° além do limite), a 41° da pessoa mais próxima q788-797 (pior 788) dano · luta 11
+QUEBRADO Melchior braço E torção 176° (34° além do limite), a 26° da pessoa mais próxima q694-701 (pior 696) varrida
+QUEBRADO Melchior perna E torção -111° (33° além do limite), a 32° da pessoa mais próxima q595-599 (pior 595) dano · luta 47
+QUEBRADO Melchior perna E torção -110° (32° além do limite), a 32° da pessoa mais próxima q380-384 (pior 380) dano · luta 47
+QUEBRADO Pescador perna E torção 89° (31° além do limite), a 36° da pessoa mais próxima q1108-1117 (pior 1115) dano
+QUEBRADO Melchior braço D torção 171° (29° além do limite), a 20° da pessoa mais próxima q963-983 (pior 963) nocaute · luta 11
+QUEBRADO Melchior perna E torção -106° (28° além do limite), a 31° da pessoa mais próxima q281-303 (pior 284) varrida/dano · luta 23
+QUEBRADO Pescador perna E torção -105° (27° além do limite), a 25° da pessoa mais próxima q199-204 (pior 204) pulo/aereo · luta 11
+QUEBRADO Melchior perna E torção -105° (27° além do limite), a 32° da pessoa mais próxima q677-684 (pior 678) varrida
+QUEBRADO Pescador perna D torção -104° (26° além do limite), a 33° da pessoa mais próxima q416-428 (pior 418) rasteira · luta 23
+QUEBRADO Pescador perna D torção -104° (26° além do limite), a 33° da pessoa mais próxima q508-520 (pior 510) rasteira · luta 23
+QUEBRADO Pescador perna D torção -103° (25° além do limite), a 32° da pessoa mais próxima q614-626 (pior 616) rasteira · luta 47
+QUEBRADO Pescador perna D torção -103° (25° além do limite), a 32° da pessoa mais próxima q337-349 (pior 339) rasteira
+QUEBRADO Pescador perna D torção -102° (24° além do limite), a 32° da pessoa mais próxima q399-411 (pior 401) rasteira · luta 47
+QUEBRADO Pescador perna D torção -102° (24° além do limite), a 32° da pessoa mais próxima q324-336 (pior 326) rasteira · luta 23
+QUEBRADO Pescador perna D torção -93° (15° além do limite), a 33° da pessoa mais próxima q489-497 (pior 496) baixo/rasteira · luta 23
+QUEBRADO Melchior braço E torção 155° (13° além do limite), a 46° da pessoa mais próxima q52-52 (pior 52) surpresa
+QUEBRADO Melchior braço E torção 155° (13° além do limite), a 46° da pessoa mais próxima q52-52 (pior 52) surpresa · luta 11
+QUEBRADO Melchior braço E torção 155° (13° além do limite), a 46° da pessoa mais próxima q52-52 (pior 52) surpresa · luta 23
+QUEBRADO Melchior braço E torção 155° (13° além do limite), a 46° da pessoa mais próxima q52-52 (pior 52) surpresa · luta 47
+QUEBRADO Pescador perna D torção -90° (12° além do limite), a 33° da pessoa mais próxima q402-405 (pior 404) baixo/rasteira · luta 23
+QUEBRADO Pescador perna D torção -90° (12° além do limite), a 33° da pessoa mais próxima q385-388 (pior 387) baixo/rasteira · luta 47
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q643-644 (pior 643) caido
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q459-460 (pior 459) caido · luta 23
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q551-552 (pior 551) caido · luta 23
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q442-443 (pior 442) caido · luta 47
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q569-570 (pior 569) caido · luta 47
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q657-658 (pior 657) caido · luta 47
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q159-160 (pior 159) caido
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q380-381 (pior 380) caido
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q991-992 (pior 991) caido
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q159-160 (pior 159) caido · luta 11
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q439-440 (pior 439) caido · luta 11
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q867-868 (pior 867) caido · luta 11
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q159-160 (pior 159) caido · luta 23
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q159-160 (pior 159) caido · luta 47
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q627-628 (pior 627) caido · luta 11
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q367-368 (pior 367) caido · luta 23
+QUEBRADO Melchior perna D torção 70° (12° além do limite), a 26° da pessoa mais próxima q352-353 (pior 352) caido · luta 47
+QUEBRADO Pescador perna D torção -90° (12° além do limite), a 33° da pessoa mais próxima q600-603 (pior 602) baixo/rasteira · luta 47
+QUEBRADO Pescador perna E torção -89° (11° além do limite), a 21° da pessoa mais próxima q780-790 (pior 780) dano
+QUEBRADO Melchior perna E torção -89° (11° além do limite), a 25° da pessoa mais próxima q253-254 (pior 254) gancho · luta 47
+QUEBRADO Melchior perna E torção -89° (11° além do limite), a 26° da pessoa mais próxima q216-217 (pior 216) gancho · luta 23
+QUEBRADO Pescador perna D torção -89° (11° além do limite), a 33° da pessoa mais próxima q323-326 (pior 325) baixo/rasteira
+QUEBRADO Melchior perna E torção -89° (11° além do limite), a 27° da pessoa mais próxima q282-283 (pior 282) gancho
+QUEBRADO Pescador perna E torção -88° (10° além do limite), a 29° da pessoa mais próxima q751-761 (pior 759) especial · luta 23
+QUEBRADO Pescador perna E torção -88° (10° além do limite), a 29° da pessoa mais próxima q792-802 (pior 800) especial · luta 47
+QUEBRADO Pescador perna E torção -88° (10° além do limite), a 29° da pessoa mais próxima q1316-1326 (pior 1324) especial
+QUEBRADO Pescador perna E torção -88° (10° além do limite), a 29° da pessoa mais próxima q822-837 (pior 835) especial · luta 11
+QUEBRADO Melchior perna E torção -87° (9° além do limite), a 24° da pessoa mais próxima q1068-1073 (pior 1072) cometa
+QUEBRADO Melchior perna E torção -87° (9° além do limite), a 23° da pessoa mais próxima q312-317 (pior 312) dano · luta 23
+QUEBRADO Pescador perna D torção -85° (7° além do limite), a 26° da pessoa mais próxima q804-805 (pior 805) dano
+QUEBRADO Melchior perna E torção -85° (7° além do limite), a 26° da pessoa mais próxima q667-671 (pior 671) cometa · luta 23
+QUEBRADO Melchior perna E torção -85° (7° além do limite), a 20° da pessoa mais próxima q478-478 (pior 478) cometa
+QUEBRADO Melchior perna E torção -85° (7° além do limite), a 20° da pessoa mais próxima q1092-1092 (pior 1092) cometa
+QUEBRADO Pescador perna D torção -84° (6° além do limite), a 21° da pessoa mais próxima q81-84 (pior 84) devolucao
+QUEBRADO Pescador perna D torção -84° (6° além do limite), a 21° da pessoa mais próxima q904-907 (pior 907) devolucao
+QUEBRADO Pescador perna D torção -84° (6° além do limite), a 21° da pessoa mais próxima q81-84 (pior 84) devolucao · luta 11
+QUEBRADO Pescador perna D torção -84° (6° além do limite), a 21° da pessoa mais próxima q545-548 (pior 548) devolucao · luta 11
+QUEBRADO Pescador perna D torção -84° (6° além do limite), a 21° da pessoa mais próxima q81-84 (pior 84) devolucao · luta 23
+QUEBRADO Pescador perna D torção -84° (6° além do limite), a 21° da pessoa mais próxima q81-84 (pior 84) devolucao · luta 47
+QUEBRADO Melchior perna E torção 63° (5° além do limite), a 19° da pessoa mais próxima q369-369 (pior 369) agarrado · luta 11
+QUEBRADO Melchior perna E torção 63° (5° além do limite), a 19° da pessoa mais próxima q268-268 (pior 268) agarrado · luta 47
+QUEBRADO Melchior perna E torção 63° (5° além do limite), a 19° da pessoa mais próxima q953-953 (pior 953) agarrado · luta 11
+QUEBRADO Melchior perna E torção 63° (5° além do limite), a 19° da pessoa mais próxima q499-499 (pior 499) agarrado · luta 47
+QUEBRADO Melchior perna E torção 63° (5° além do limite), a 19° da pessoa mais próxima q573-573 (pior 573) agarrado
+QUEBRADO Pescador perna E torção -83° (5° além do limite), a 23° da pessoa mais próxima q314-314 (pior 314) baixo
+QUEBRADO Melchior perna D torção -82° (4° além do limite), a 18° da pessoa mais próxima q204-221 (pior 218) estoca · luta 47
+QUEBRADO Melchior perna D torção -82° (4° além do limite), a 18° da pessoa mais próxima q220-240 (pior 234) estoca
+QUEBRADO Melchior perna D torção -82° (4° além do limite), a 18° da pessoa mais próxima q218-238 (pior 232) estoca · luta 11
+QUEBRADO Pescador perna E torção -82° (4° além do limite), a 16° da pessoa mais próxima q787-787 (pior 787) especial · luta 47
+QUEBRADO Pescador perna E torção -82° (4° além do limite), a 16° da pessoa mais próxima q733-733 (pior 733) especial · luta 23
+QUEBRADO Pescador perna E torção -82° (4° além do limite), a 16° da pessoa mais próxima q1298-1298 (pior 1298) especial
+QUEBRADO Pescador perna E torção -82° (4° além do limite), a 16° da pessoa mais próxima q805-805 (pior 805) especial · luta 11
+QUEBRADO Melchior perna D torção -81° (3° além do limite), a 20° da pessoa mais próxima q201-201 (pior 201) estoca · luta 47
+QUEBRADO Melchior perna E torção -81° (3° além do limite), a 24° da pessoa mais próxima q454-459 (pior 454) cometa
+QUEBRADO Melchior perna E torção -81° (3° além do limite), a 23° da pessoa mais próxima q531-534 (pior 532) cometa
+QUEBRADO Pescador perna E torção -81° (3° além do limite), a 26° da pessoa mais próxima q772-775 (pior 772) especial · luta 47
+QUEBRADO Pescador perna E torção -81° (3° além do limite), a 26° da pessoa mais próxima q714-721 (pior 714) especial · luta 23
+QUEBRADO Pescador perna E torção -81° (3° além do limite), a 26° da pessoa mais próxima q786-793 (pior 786) especial · luta 11
+QUEBRADO Pescador perna E torção -81° (3° além do limite), a 26° da pessoa mais próxima q1279-1286 (pior 1279) especial
+QUEBRADO Pescador perna E torção -81° (3° além do limite), a 21° da pessoa mais próxima q591-591 (pior 591) baixo · luta 47
+QUEBRADO Melchior perna D torção -81° (3° além do limite), a 16° da pessoa mais próxima q206-206 (pior 206) estoca
+QUEBRADO Melchior perna D torção -80° (2° além do limite), a 16° da pessoa mais próxima q204-204 (pior 204) estoca · luta 11
+QUEBRADO Pescador perna E torção -80° (2° além do limite), a 21° da pessoa mais próxima q485-485 (pior 485) baixo · luta 23
+QUEBRADO Melchior perna E torção -80° (2° além do limite), a 21° da pessoa mais próxima q756-756 (pior 756) astro
+QUEBRADO Pescador perna E torção -80° (2° além do limite), a 20° da pessoa mais próxima q393-393 (pior 393) baixo · luta 23
+QUEBRADO Pescador braço D torção 144° (2° além do limite), a 52° da pessoa mais próxima q222-230 (pior 222) dano · luta 23
+QUEBRADO Melchior perna E torção -80° (2° além do limite), a 22° da pessoa mais próxima q659-659 (pior 659) astro · luta 11
+QUEBRADO Pescador perna E torção -80° (2° além do limite), a 19° da pessoa mais próxima q376-376 (pior 376) baixo · luta 47
+QUEBRADO Pescador perna E torção -80° (2° além do limite), a 20° da pessoa mais próxima q287-287 (pior 287) baixo · luta 23
+QUEBRADO Melchior perna D torção -79° (1° além do limite), a 37° da pessoa mais próxima q698-699 (pior 699) varrida
+QUEBRADO Pescador perna D torção -79° (1° além do limite), a 32° da pessoa mais próxima q731-732 (pior 732) levantar
+QUEBRADO Pescador perna D torção -79° (1° além do limite), a 32° da pessoa mais próxima q830-831 (pior 831) levantar
+QUEBRADO Pescador perna D torção -79° (1° além do limite), a 32° da pessoa mais próxima q1182-1183 (pior 1183) levantar
+QUEBRADO Pescador perna D torção -79° (1° além do limite), a 32° da pessoa mais próxima q272-273 (pior 273) levantar · luta 11
+DISTANTE Melchior braço D torção 79°, a 75° da pessoa mais próxima q773-781 (pior 780) dano · luta 11
+DISTANTE Melchior braço D torção 100°, a 75° da pessoa mais próxima q701-709 (pior 708) dano · luta 23
+DISTANTE Melchior braço D torção 80°, a 75° da pessoa mais próxima q1266-1274 (pior 1273) dano
+DISTANTE Pescador braço E torção -35°, a 61° da pessoa mais próxima q1315-1320 (pior 1316) especial
+DISTANTE Pescador braço E torção -35°, a 61° da pessoa mais próxima q821-831 (pior 822) especial · luta 11
+DISTANTE Pescador braço E torção -35°, a 61° da pessoa mais próxima q791-796 (pior 792) especial · luta 47
+DISTANTE Pescador braço E torção -35°, a 61° da pessoa mais próxima q750-755 (pior 751) especial · luta 23
+DISTANTE Melchior braço E torção -, a 49° da pessoa mais próxima q963-979 (pior 963) nocaute · luta 11
+DISTANTE Melchior braço E torção 96°, a 48° da pessoa mais próxima q278-291 (pior 278) dano · luta 47
+DISTANTE Pescador braço D torção 55°, a 46° da pessoa mais próxima q1102-1103 (pior 1102) dano
+DISTANTE Melchior braço E torção 93°, a 46° da pessoa mais próxima q509-518 (pior 509) dano · luta 47
+DISTANTE Melchior braço E torção 93°, a 46° da pessoa mais próxima q379-388 (pior 379) dano · luta 11
+DISTANTE Melchior braço E torção 93°, a 46° da pessoa mais próxima q583-592 (pior 583) dano

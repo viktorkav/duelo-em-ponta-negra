@@ -1,0 +1,5 @@
+# R03 · Autor A · Complemento
+
+Integrar arena.mjs, aderecos.mjs e rede.mjs juntos. Manter noRede, agora projetado do nó real da malha, e o gancho redeEspecial depois de aplicar os dois esqueletos. A correção de apoio do cetro gira o antebraço no eixo cotovelo–punho e restaura a amostra de entrada antes de animar de novo. Conferir com a nova captura de B pelo teste executável em provas/r03a2/teste-ruido.mjs após montar o HTML.
+
+Nos quadros 100 a 103 da luta de semente 32992, a primeira estrela devolvida nasce abaixo da boca da tarrafa. Em jogo/palco.js, estrelas(true) usa three.star e three.net durante o giro, depois passa diretamente às coordenadas de trajetória do motor. C pode interpolar as coordenadas de saída a partir de three.net pelos primeiros 3 quadros de cada projétil e manter o alcance e o tempo de acerto. A carga visual das estrelas capturadas é quase zero nos quatro primeiros quadros por causa de curva(n/11) durante a pausa. Manter um mínimo visível na captura ajuda a acompanhar a troca. A malha permanece no ar durante toda a pausa.

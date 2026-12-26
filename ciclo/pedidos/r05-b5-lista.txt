@@ -1,0 +1,89 @@
+Melchior quadril D alcance +75° q572-595 (pior 576) agarrado/dano
+Melchior clavicula E alcance +68° q573-595 (pior 581) agarrado/dano
+Pescador clavicula D alcance +66° q337-356 (pior 350) rasteira
+Melchior tornozelo D alcance +59° q354-359 (pior 356) dano
+Melchior quadril E alcance +59° q573-596 (pior 580) agarrado/dano
+Pescador tornozelo D giro +56° q727-731 (pior 731) caido/levantar
+Pescador tornozelo D giro +56° q826-830 (pior 830) caido/levantar
+Pescador tornozelo D giro +56° q1178-1182 (pior 1182) caido/levantar
+Melchior tornozelo D giro +54° q158-160 (pior 159) caido
+Melchior tornozelo D flexao +54° q354-359 (pior 356) dano
+Melchior tornozelo D giro +54° q379-381 (pior 380) caido
+Melchior tornozelo D giro +54° q642-644 (pior 643) caido
+Melchior tornozelo D giro +54° q990-992 (pior 991) caido
+Melchior tornozelo D alcance +52° q159-161 (pior 159) caido
+Melchior tornozelo D alcance +52° q380-382 (pior 380) caido
+Melchior tornozelo D alcance +52° q643-645 (pior 643) caido
+Melchior tornozelo D alcance +52° q991-993 (pior 991) caido
+Melchior ombro D alcance +51° q1271-1275 (pior 1271) dano
+Pescador bacia-lombar alcance +50° q728-734 (pior 732) caido/levantar
+Pescador bacia-lombar alcance +50° q827-833 (pior 831) caido/levantar
+Pescador bacia-lombar alcance +50° q1179-1185 (pior 1183) caido/levantar
+Pescador quadril D alcance +48° q70-75 (pior 74) devolucao
+Pescador quadril D alcance +48° q893-898 (pior 897) devolucao
+Pescador tornozelo E alcance +44° q699-704 (pior 701) dano
+Melchior pescoço alcance +43° q572-592 (pior 575) agarrado/dano
+Pescador quadril E alcance +42° q338-354 (pior 339) rasteira
+Pescador tornozelo D alcance +42° q387-391 (pior 389) base
+Pescador tornozelo D alcance +39° q733-739 (pior 736) levantar
+Pescador tornozelo D alcance +39° q832-838 (pior 835) levantar
+Pescador tornozelo D alcance +39° q1184-1190 (pior 1187) levantar
+Pescador ombro D alcance +38° q351-356 (pior 356) rasteira
+Melchior tornozelo D flexao +37° q643-646 (pior 643) caido
+Pescador tornozelo D alcance +37° q1070-1072 (pior 1071) base
+Melchior tornozelo D flexao +36° q159-162 (pior 159) caido
+Melchior tornozelo D flexao +36° q380-383 (pior 380) caido
+Melchior tornozelo D flexao +36° q991-994 (pior 991) caido
+Pescador tornozelo E flexao +35° q699-704 (pior 701) dano
+Pescador pescoço alcance +34° q339-355 (pior 350) rasteira
+Pescador tornozelo E alcance +33° q356-363 (pior 360) rasteira
+Pescador tornozelo E alcance +33° q1151-1158 (pior 1156) dano
+Pescador tornozelo E alcance +32° q803-808 (pior 805) dano
+Pescador tornozelo D alcance +31° q1108-1119 (pior 1108) dano
+Pescador bacia-lombar alcance +30° q339-356 (pior 354) rasteira
+Pescador tornozelo D alcance +29° q1316-1333 (pior 1322) especial
+Pescador quadril D alcance +28° q317-317 (pior 317) baixo
+Pescador ombro D alcance +27° q1101-1103 (pior 1101) dano
+Pescador tornozelo D alcance +26° q55-59 (pior 57) devolucao
+Pescador tornozelo D alcance +26° q332-333 (pior 333) rasteira
+Pescador clavicula D flexao +26° q339-355 (pior 352) rasteira
+Pescador quadril D alcance +26° q798-799 (pior 799) dano
+Pescador tornozelo D alcance +26° q878-882 (pior 880) devolucao
+Pescador ombro E alcance +26° q1387-1390 (pior 1388) vitoria
+Pescador quadril D alcance +25° q1144-1147 (pior 1145) dano
+Pescador tornozelo D alcance +25° q1296-1299 (pior 1297) especial
+Pescador tornozelo D giro +24° q75-79 (pior 77) devolucao
+Pescador tornozelo D alcance +24° q283-285 (pior 284) base
+Pescador tornozelo D alcance +24° q568-568 (pior 568) agarrao
+Pescador tornozelo D giro +24° q898-902 (pior 900) devolucao
+Pescador tornozelo D alcance +24° q1022-1023 (pior 1023) base
+Pescador tornozelo E flexao +24° q1151-1158 (pior 1156) dano
+Pescador tornozelo D alcance +23° q594-594 (pior 594) agarrao
+Pescador quadril D alcance +23° q1294-1294 (pior 1294) especial
+Pescador tornozelo D alcance +22° q127-127 (pior 127) devolucao
+Pescador tornozelo D alcance +22° q518-518 (pior 518) bloqueio
+Melchior clavicula E flexao +22° q575-592 (pior 581) agarrado/dano
+Pescador tornozelo D alcance +22° q730-730 (pior 730) levantar
+Pescador tornozelo E flexao +22° q803-808 (pior 805) dano
+Pescador tornozelo D alcance +22° q829-829 (pior 829) levantar
+Pescador tornozelo D alcance +22° q955-955 (pior 955) devolucao
+Melchior tornozelo E alcance +22° q1067-1068 (pior 1067) cometa
+Pescador tornozelo D alcance +22° q1181-1181 (pior 1181) levantar
+Melchior lombar-tórax giro +17° q554-560 (pior 556) base
+Melchior lombar-tórax giro +17° q745-748 (pior 746) base/astro
+Melchior tornozelo D flexao +16° q947-954 (pior 947) quique
+Pescador tornozelo D flexao +15° q389-390 (pior 389) base
+Pescador clavicula D alcance +15° q724-733 (pior 725) caido/levantar
+Pescador clavicula D alcance +15° q823-832 (pior 824) caido/levantar
+Pescador clavicula D alcance +15° q1175-1184 (pior 1176) caido/levantar
+Pescador lombar-tórax giro +14° q168-172 (pior 169) base
+Pescador lombar-tórax giro +14° q200-205 (pior 201) base
+Pescador lombar-tórax giro +14° q281-285 (pior 281) base
+Pescador lombar-tórax giro +14° q545-549 (pior 546) base
+Pescador lombar-tórax giro +14° q630-638 (pior 631) base
+Pescador lombar-tórax giro +14° q657-664 (pior 657) base
+Pescador lombar-tórax giro +14° q681-685 (pior 681) base
+Pescador lombar-tórax giro +14° q996-1004 (pior 997) base
+Pescador tornozelo D giro +13° q779-779 (pior 779) base
+Melchior lombar-tórax giro +12° q267-267 (pior 267) base
+Melchior lombar-tórax giro +12° q729-729 (pior 729) base

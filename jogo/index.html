@@ -1,0 +1,62 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Duelo em Ponta Negra</title>
+<link rel="stylesheet" href="duelo.css">
+<main data-tela="carga">
+<div id="palco"><canvas width="1920" height="1080" aria-label="Duelo em Ponta Negra. Setas movem, pulam e agacham. A golpeia, S lança a tarrafa, D ativa o especial, espaço defende."></canvas></div>
+<div id="carga">CARREGANDO…</div>
+<video hidden muted playsinline></video>
+<section id="painel" hidden>
+ <div id="brasa" aria-hidden="true"></div>
+ <header id="marca">
+  <h1><small>Duelo em</small><b>Ponta</b><b>Negra</b></h1>
+  <svg viewBox="0 0 480 80" aria-hidden="true"><path fill="#12efe3" d="M2 73Q155 12 419 9L356 14L474 13Q405 20 327 30L371 22Q210 32 67 69L125 49L17 79L37 64Z"/><path fill="#0999b9" d="M76 78Q238 31 423 26L362 32L384 33Q249 38 76 78"/><path fill="#fffbd7" d="M15 64Q125 22 324 11Q176 21 15 64"/></svg>
+ </header>
+ <div id="resumo" hidden><span>Fim de duelo</span><h2></h2><strong></strong><div id="placar"></div></div>
+ <div id="intervalo" hidden><span>Duelo em Ponta Negra</span><h2>Pausa</h2></div>
+ <nav aria-label="Opções do duelo">
+  <button id="go">Lutar</button>
+  <button id="resume">Continuar</button>
+  <button id="help">Como jogar</button>
+  <button id="reset">Reiniciar duelo</button>
+  <button id="back">Rever abertura</button>
+  <button id="home">Menu principal</button>
+ </nav>
+ <div id="guia" hidden>
+  <span>Manual do pescador</span><h2>Como jogar</h2>
+  <div class="lista">
+   <div><h3>Movimento</h3>
+    <p><b>Andar</b><i>←</i><i>→</i></p>
+    <p><b>Arrancada</b><i>→</i><i>→</i></p>
+    <p><b>Pular</b><i>↑</i></p>
+    <p><b>Agachar</b><i>↓</i></p>
+    <p><b>Defender</b><i data-toque="Defesa">Espaço</i></p>
+    <p><b>Agarrar de perto</b><i>← ou →</i><i data-toque="Soco">A</i></p>
+    <p><b>Rede de Arrasto</b><i data-toque="Especial">D</i></p>
+   </div>
+   <div><h3>Golpes</h3>
+    <p><b>Soco</b><i data-toque="Soco">A</i></p>
+    <p><b>Tarrafa</b><i data-toque="Tarrafa">S</i></p>
+    <p><b>Voadora</b><i>↑</i><i data-toque="Soco">A</i></p>
+    <p><b>Soco baixo</b><i>↓</i><i data-toque="Soco">A</i></p>
+    <p><b>Rasteira</b><i>↓</i><i data-toque="Tarrafa">S</i></p>
+    <p><b>Combo</b><i data-toque="Soco">A</i><i data-toque="Soco">A</i><i data-toque="Tarrafa">S</i><i data-toque="Tarrafa">S</i></p>
+   </div>
+  </div>
+  <aside><strong>Chuva de Estrelas</strong>Ao ver o cetro brilhar, lance a tarrafa. A magia volta como Maré de Estrelas.</aside><aside id="guarda">Guarda vazia quebra a defesa. Com a energia cheia, use o especial.</aside>
+  <button id="leave">‹ &nbsp; Voltar</button>
+ </div>
+ <footer><div id="local"><em>✦</em> Natal <u>/</u> RN &nbsp; • &nbsp; Brasil</div>
+ <div id="dicas"><kbd>↑ ↓</kbd> Selecionar <kbd>Enter</kbd> Confirmar <kbd>M</kbd> Som</div></footer>
+</section>
+<div id="atalhos" hidden><button id="skip">Pular abertura &nbsp; ❯❯</button><button id="sound" aria-pressed="false" aria-label="Som">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 8H6L12 3V21L6 16H2Z"/><g fill="none" stroke="currentColor" stroke-width="2"><path id="mudo" d="M16 9L22 15M22 9L16 15"/><path id="som" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/></g></svg><span>Som desligado</span></button></div>
+<button id="pause" hidden aria-label="Pausar duelo"><span>Ⅱ</span> <kbd>Esc</kbd></button>
+<div id="controle" hidden>
+ <section><button data-k="left" aria-label="Esquerda">←</button><button data-k="right" aria-label="Direita">→</button><button data-k="down" aria-label="Agachar">↓</button><button data-k="jump" aria-label="Pular">↑</button></section>
+ <section><button data-k="guard">Defesa</button><button data-k="light">Soco</button><button data-k="heavy">Tarrafa</button><button data-k="especial">Especial</button></section>
+</div>
+</main>
+<script src="arena.js"></script><script src="motor.js"></script><script src="quadros.js"></script><script src="combate.js"></script><script src="palco.js"></script><script src="hud.js"></script><script src="jogo.js"></script></html>
+
+

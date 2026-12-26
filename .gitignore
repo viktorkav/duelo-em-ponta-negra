@@ -1,0 +1,17 @@
+node_modules/
+
+# Gerados por node montar.mjs
+Duelo-em-Ponta-Negra.html
+jogo/arena.js
+jogo/*.glb
+
+# Provas da régua e vídeos de trabalho
+provas/
+ciclo/provas/
+ciclo/interface/
+partida.mp4
+
+# FBX baixados da Mixamo
+fbx/
+
+.DS_Store
