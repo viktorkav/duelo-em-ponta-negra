@@ -7,7 +7,7 @@ import {pathToFileURL} from 'node:url'
 import fs from 'node:fs'
 import path from 'node:path'
 import {partida} from './sim.mjs'
-const [dir,html='Duelo-em-Ponta-Negra.html']=process.argv.slice(2),FOLGA=12
+const [dir,html='Duelo-em-Ponta-Negra.html']=process.argv.slice(2),FOLGA=12,MIN=10
 const extras=(process.env.SEMENTES??'11,23,47').split(',').filter(Boolean).map(Number)
 fs.mkdirSync(dir,{recursive:true})
 const semente=Number(JSON.parse(fs.readFileSync('demo.json','utf8')).semente),cap=JSON.parse(fs.readFileSync('jogo/movimentos.json','utf8')).capturas
@@ -53,13 +53,13 @@ try{
   return {hum,jogo}
  },{s:semente,cap,extras})
  const pct=(a,q)=>a[Math.round(q*(a.length-1))],volta=a=>a-360*Math.floor((a+90)/360) // de -90 a 270: o corte cai onde ninguém chega
- // Com o braço quase esticado o lado da dobra perde sentido.
- const h=r.hum.filter(x=>x[3]>30).map(x=>volta(x[4])).sort((a,b)=>a-b),lim=[pct(h,.01)-FOLGA,pct(h,.99)+FOLGA]
+ // Abaixo de 10° o lado da dobra perde sentido. Entre 10° e 30° o cotovelo já se lê: foi onde um braço quebrado passou.
+ const h=r.hum.filter(x=>x[3]>MIN).map(x=>volta(x[4])).sort((a,b)=>a-b),lim=[pct(h,.01)-FOLGA,pct(h,.99)+FOLGA]
  console.log('palma nas capturas',h.length,[0,.001,.01,.05,.5,.95,.99,.999,1].map(q=>pct(h,q).toFixed(0)).join(' '),'limite',lim.map(x=>x.toFixed(0)).join('..'))
  if(process.env.VER){const b={};for(const x of r.hum)if(x[3]>30){const k=Math.floor(volta(x[4])/10)*10;b[k]??={n:0,c:{}};b[k].n++;b[k].c[x[1]+x[2][0]]=(b[k].c[x[1]+x[2][0]]||0)+1}
   for(const k of Object.keys(b).map(Number).sort((a,b)=>a-b))console.log(k,b[k].n,Object.entries(b[k].c).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x.join(':')).join(' '))}
  const tr=[],ab={}
- for(const [luta,n,id,L,flex,a,e,t] of r.jogo){if(flex<30)continue;const v=volta(a),x=Math.max(lim[0]-v,v-lim[1]);if(x<=0)continue
+ for(const [luta,n,id,L,flex,a,e,t] of r.jogo){if(flex<MIN)continue;const v=volta(a),x=Math.max(lim[0]-v,v-lim[1]);if(x<=0)continue
   const k=luta+id+L,o=ab[k];if(o&&n-o.ate<=2){o.ate=n;if(x>o.x){o.x=x;o.f=flex;o.v=v;o.pior=n;o.t=t}if(!o.e.includes(e))o.e.push(e)}else tr.push(ab[k]={luta,id,L,de:n,ate:n,x,v,f:flex,pior:n,t,e:[e]})}
  tr.sort((a,b)=>b.x-a.x);fs.writeFileSync(dir+'/palma.json',JSON.stringify({limite:lim,trechos:tr},null,1))
  for(const t of tr)console.log(`TORCIDA ${t.id==='j'?'Pescador':'Melchior'} mão ${t.L==='Right'?'D':'E'} ${t.v.toFixed(0)}°, ${t.x.toFixed(0)}° além do limite q${t.de}-${t.ate} (pior ${t.pior}, t${t.t}, dobra ${t.f.toFixed(0)}°) ${t.e.join('/')} · ${t.luta}`)

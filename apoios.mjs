@@ -84,7 +84,7 @@ export function prepararApoio(all,actor,zero,order){
    const nome=defende?'defesa':p.estado
    if(reset||!trecho||nome!==trecho.nome||trecho.dir!==p.dir||Math.abs(trecho.x-actor.position.x)>1.65){
     trecho={nome,dir:p.dir,x:actor.position.x}
-    if(p.id==='j'&&p.estado==='defesa')trecho.freio=frear(pes,vinha)
+    if(p.estado==='defesa')trecho.freio=frear(pes,vinha)
     for(const pe of pes){
      pe.alvo=pe.origem=null
      pe.defesa=pe.reposicao=0

@@ -17,7 +17,15 @@ export function palmaCotovelo(x,y,normal,s){
  const g=s*atan2(y.dot(c.crossVectors(o,m)),o.dot(m))/rad
  return g<-97?g+360:g
 }
-const PONTA=.572
+// Desvio lateral do punho (positivo para o mínimo) e flexão (positiva para
+// a palma), no referencial da mão. O punho quase não dobra para os lados.
+const lateral=V()
+export function dobraPunho(y,mao,normal,polegar){
+ const k=y.dot(mao),f=atan2(-y.dot(normal),k)/rad
+ lateral.copy(polegar).addScaledVector(mao,-polegar.dot(mao)).normalize()
+ return [atan2(y.dot(lateral),k)/rad,f]
+}
+const PONTA=.572,trecho=new T.Line3()
 // Quatro folgas, em graus: a mão rola na haste, o cotovelo gira em volta
 // da linha ombro–punho e a haste inclina e desvia em torno da estrela.
 const livre=()=>[0,0,0,0],PESO=[.10,.05,.45,.6],LIGA=[.5,.3,1.6,1.6]
@@ -26,11 +34,11 @@ for(let i=0;i<4;i++)for(const s of [-1,1]){
  const d=[0,0,0,0];d[i]=s;VIZINHOS.push(d)
  for(let j=0;j<i;j++)for(const r of [-1,1]){const e=[0,0,0,0];e[i]=s;e[j]=r;VIZINHOS.push(e)}
 }
-export function prepararPega(all,palma,avaliar){
+export function prepararPega(all,palma,polegar,avaliar){
  const [a,b,h]=[all.RightArm,all.RightForeArm,all.RightHand]
  let antes=livre(),atual=antes,quadro=-1
- const eixo=V(),u=V(),v=V(),w=V(),x=V(),y=V(),n=V(),mao=V(),pulso=V(),r=Q(),r1=Q(),cot=V()
- return (p,tick,solta)=>{
+ const eixo=V(),u=V(),v=V(),w=V(),x=V(),y=V(),n=V(),mao=V(),ded=V(),pulso=V(),r=Q(),r1=Q(),cot=V()
+ return (p,tick,solta,rival)=>{
   if(tick!==quadro){
    if(tick<quadro||tick-quadro>6)atual=livre()
    antes=atual;quadro=tick
@@ -40,8 +48,12 @@ export function prepararPega(all,palma,avaliar){
   const {center,axis}=segurar(all),q=h.getWorldQuaternion(Q())
   const ponta=center.clone().addScaledVector(axis,PONTA)
   const braco=W.clone().sub(ponta),dir=ponto(all.RightHandMiddle1).sub(W).normalize()
-  const normal=palma.clone().applyQuaternion(q),testar=avaliar()
-  const polo=E.clone().sub(S)
+  const normal=palma.clone().applyQuaternion(q),dedao=polegar.clone().applyQuaternion(q),testar=avaliar()
+  const polo=E.clone().sub(S),palmo=ponto(all.RightHandMiddle1).distanceTo(W)
+  // Colado no rival, a mão também não pode parar dentro da perna dele.
+  const perto=rival?.filter(({a,b,r})=>trecho.set(a,b).closestPointToPoint(W,true,c).distanceTo(W)<r+.6)
+  // O antebraço também não entra na própria bacia nem na coxa.
+  const meu=[['Hips','Spine2',.307],['RightUpLeg','RightLeg',.23]].map(([n,f,r])=>[ponto(all[n]),ponto(all[f]),r])
   const inclina=V().set(axis.y,-axis.x,0),desvia=V()
   if(inclina.lengthSq()<.02)inclina.set(0,0,1)
   inclina.normalize().multiplyScalar(axis.x<0?1:-1);desvia.crossVectors(axis,inclina).normalize()
@@ -63,12 +75,22 @@ export function prepararPega(all,palma,avaliar){
    cot.copy(S).addScaledVector(eixo,k).addScaledVector(u,alt*cos(e[1]*rad)).addScaledVector(v,alt*sin(e[1]*rad))
    x.copy(cot).sub(S).normalize();w.copy(S).addScaledVector(eixo,D);y.copy(w).sub(cot).normalize()
    mao.copy(dir).applyQuaternion(r);n.copy(normal).applyQuaternion(r)
-   const flex=x.angleTo(y)/rad,peso=T.MathUtils.smoothstep(flex,18,32),g=palmaCotovelo(x,y,n,-1)
-   const dobra=y.angleTo(mao)/rad
-   custo+=peso*(8*erro(fora(g,6,150))+300*erro(fora(g,-5,170)))+.4*erro(max(0,dobra-30))+300*erro(max(0,dobra-43))
+   const flex=x.angleTo(y)/rad,peso=T.MathUtils.smoothstep(flex,5,10),g=palmaCotovelo(x,y,n,-1)
+   ded.copy(dedao).applyQuaternion(r)
+   const [desvio,flexao]=dobraPunho(y,mao,n,ded)
+   custo+=peso*(8*erro(fora(g,25,138))+300*erro(fora(g,-5,170)))+12*erro(fora(desvio,-8,14))+300*erro(fora(desvio,-15,24))+.4*erro(max(0,abs(flexao)-28))+300*erro(max(0,abs(flexao)-38))
    // Cotovelo acima da linha ombro–punho lê como asa. Só o que passa
    // de dois centímetros, para não mexer na guarda.
    custo+=9000*erro(max(0,cot.y-S.y-eixo.y*k-.02))
+   if(custo>=melhor)return
+   for(const [p,q,r] of meu)for(let i=1;i<=4;i++){
+    m.copy(cot).lerp(w,i/4)
+    custo+=5e6*erro(max(0,r-.012-trecho.set(p,q).closestPointToPoint(m,true,c).distanceTo(m)))
+   }
+   if(perto)for(const {a,b,r} of perto)for(let i=0;i<3;i++){
+    m.copy(w).addScaledVector(mao,palmo*i/2)
+    custo+=1e6*erro(max(0,r+.075-trecho.set(a,b).closestPointToPoint(m,true,c).distanceTo(m)))
+   }
    if(custo>=melhor)return
    custo+=900*erro(testar(x,y))
    if(custo>=melhor)return
@@ -81,7 +103,7 @@ export function prepararPega(all,palma,avaliar){
   }}
   tentar(livre());tentar(antes)
   if(melhor>30)refinar([12,6,3])
-  if(melhor>6000){
+  if(melhor>(perto?.length?1500:6000)){
    for(const i of [0,28])for(let g=-120;g<=150;g+=30)for(let k=-150;k<=180;k+=30)tentar([g,k,i,0])
    refinar([12,6,3])
   }

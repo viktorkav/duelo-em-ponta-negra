@@ -209,7 +209,7 @@ export function prepararCaptura(motion,all,id,base,zero,links){
   const chave=nome+':'+p.estado+(dano||c.bloqueio?p.ordem:'')
   const troca=ultimo!==chave
   if(reset||!ativo)origem=null
-  else if(pega||c.solo||dano||c.bloqueio||k==='pouso')origem=null
+  else if(pega||c.solo||dano||c.bloqueio||k==='quebra'||k==='pouso')origem=null
   else if(troca){
    inicio=tick;origem={q:atual.map(r=>r.clone()),v:vel.map(r=>r.clone()),p:raiz.clone(),dp:velocidade.clone()}
   }

@@ -7,7 +7,7 @@ const {max,min,cos,sin,PI}=Math,grau=PI/180
 const ponto=b=>V().setFromMatrixPosition(b.matrixWorld)
 const sat=x=>min(1,max(0,x))
 const u=V(),v=V(),w=V()
-function distancia(a,b,c,d){
+export function distancia(a,b,c,d){
  u.subVectors(b,a);v.subVectors(d,c);w.subVectors(a,c)
  const x=u.lengthSq(),y=u.dot(v),z=v.lengthSq(),m=u.dot(w),n=v.dot(w)
  const t=sat((y*n-z*m)/max(1e-12,x*z-y*y))
@@ -140,7 +140,7 @@ export function prepararContorno(id,all,membros){
  }
  return (p,tick)=>{
   const base=ponto(all.Hips),peito=ponto(all.Spine2),nuca=ponto(all.Neck),cabeca=ponto(all.Head)
-  const tronco=[[base,peito,j?.276:.24],[peito,nuca,j?.246:.202],[nuca,cabeca,.211]]
+  const tronco=[[base,peito,j?.276:.264],[peito,nuca,j?.246:.202],[nuca,cabeca,.211]]
   const l=corpo(all,'Left'),r=corpo(all,'Right')
   const perna=o=>[[o.h,o.k,j?.218:.267],[o.k,o.p,j?.135:.157],[o.p,o.t,.113]]
   const braco=o=>[[o.a,o.b,.104],[o.b,o.c,.095],[o.c,o.m,.106]]
@@ -166,7 +166,12 @@ export function prepararContorno(id,all,membros){
    // Com as duas mãos no cabo, a distância entre as palmas vem
    // da empunhadura. A cápsula da haste precisa tocar os dedos.
    const rival=braco(outro)
-   if(prende>.45)rival.length=1
+   if(prende>.45){
+    rival.length=1
+    // Na pega dupla o cabo pode encostar nas falanges. Uma mão
+    // continua sendo obstáculo para a outra, inclusive no bloqueio.
+    if(m===esquerda)rival.push([outro.c,outro.m,.076])
+   }
    const alvos=[...volumes,...rival]
    // Enquanto a mão de apoio chega ao cabo ou sai dele, o antebraço
    // passa rente à cintura e guarda mais distância.

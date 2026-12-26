@@ -256,3 +256,12 @@
 - Victor aprovou a versão 6 no Safari: "Testei no Safari, pode publicar". O pulso da vitória e a câmera estão fechados.
 - **Quatro sons trocados por licença.** Água, ar, metal e queda vinham da Epidemic Sound, cujos planos Creator e Pro não cobrem som dentro de jogo. Agora saem do `mixar.mjs`, como os outros doze. A régua passou inteira depois da troca: p95 7,0 ms, nenhum quadro acima de 16 ms.
 - **Onde:** página de apoio em viktorkav.com.br/apoio/duelo-em-ponta-negra/ e projeto inteiro no GitHub, com os movimentos, por decisão do Victor. Uso não comercial. A Higgsfield ficou de fora.
+
+## Confronto dirigido · 26/12/2026
+
+- Mostrar o repertório jogável em dois rounds com uma vitória por lutador, sem cortar quadros. Manter ambos na câmera de revisão, com o número do round e do quadro.
+- Distribuir a rotação do cetro pelo braço e pelo antebraço. Conduzir a mão livre na guarda e na varrida, a bacia na Ascensão e o apoio na rasteira. Dar espaço às quedas pelo deslocamento dos lutadores. Usar o tempo da própria vitória para a comemoração.
+- Conferir a luta completa e as transições, inclusive quando um braço quase esticado volta a dobrar. Os resultados e as provas estão na [revisão de movimento](CONFRONTO.md).
+- Conferir também a trajetória do braço na tela. Na varrida, o cotovelo conduz a mão livre por fora do joelho. Na rasteira, o Pescador começa a fechar a mão pelo dedo mínimo. Manter o histórico da rede ao extrair quadros isolados.
+- Na entrada, o Pescador sobe com as pernas e mantém o peito sobre a bacia. A oposição do polegar acompanha a forma de cada mão. Conferir a posição em relação ao indicador, as distâncias entre as falanges e a imagem da palma.
+- O Victor aprovou a revisão do [quadro 17](CONFRONTO.md#quadro-17-do-primeiro-round) e da entrada em movimento. Manter o polegar por fora do indicador e do médio ao fechar as duas mãos.

@@ -71,11 +71,14 @@ export function cair({p,t,j,raiz,pe,mirar,coluna,ik,ponto,idade,solo,definir},pa
    dz=(D?-.77:-.54)*(1-pend)+(curta?.44:1)*pend
    dy=(D?.86:.94)*(1-pend)+.12*pend
   }else if(muro){
-   dz=(D?-.53:.18)*(1-gira)+(curta?.46:.94)*gira
+   dz=(D?(j?-.28:-.53):.18)*(1-gira)+(curta?.46:.94)*gira
    dy=.64*(1-gira)
   }else{
    dz+=(D?-.13:.18)*Math.sin(Math.PI*u)
    dy-=(D?.18:.39)*Math.sin(Math.PI*u)
+   // O joelho livre segue o giro da pelve na subida. Se a perna
+   // pender antes do ápice, forma um arco para trás com as costas.
+   if(j&&g==='ascensao'&&D)dz+=.52*(1-fase(u,.24,.54))
   }
   let y=Math.max(.143,h-dy)*(1-pouso)+((j?.104:curta?.156:.13)+(curta?.29:.19)*(1-f)+Math.max(0,h-altura-.09))*pouso
   const chega=lancado?1-fase(u,0,.31):0

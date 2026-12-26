@@ -79,17 +79,29 @@ try{
   const d=[];for(let i=0;i<v.length;i+=3){let m=180;for(const w of v)if(w[0]!==v[i][0]){const a=ang(w[1],v[i][1]);if(a<m)m=Math.min(m,Math.max(a,ang(w[2],v[i][2])))}d.push(m)}
   lim[p]=pct(d,.99);console.log(p,v.length,'pares humanos; um clipe fica até',[.5,.9,.99,.999].map(q=>pct(d,q).toFixed(0)+'°').join(' '),'dos outros (50, 90, 99 e 99,9%); limite',lim[p].toFixed(0)+'°')}
  // Torção: para onde o cotovelo (ou o joelho) dobra, em volta do eixo do braço (ou da coxa). Zero é a frente do tórax com o braço caído, levada pelo menor arco até o
- // rumo atual (na perna, a parte de trás da bacia). Positivo é rotação interna. Rumo = [fora, cima, frente]. Só conta com dobra de mais de 25° e o osso longe da vertical para cima.
+ // rumo atual (na perna, a parte de trás da bacia). Positivo é rotação interna. Rumo = [fora, cima, frente]. Só conta com dobra de mais de 25° (10° no braço) e o osso longe da vertical para cima.
+ // O braço quase esticado tem faixa própria: girado além dela, o cotovelo dobra ao contrário. Cortar em 25° escondeu um braço quebrado.
  const cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
- const torcao=(p,u,f)=>{if(ang(u,f)<25||u[1]>.77)return null
+ const torcao=(p,u,f)=>{if(ang(u,f)<(p==='braço'?10:25)||u[1]>.77)return null
   const z=p==='braço'?[0,0,1]:[0,0,-1],d=[0,-1,0],v=cr(d,u),c=dt(d,u),k=cr(v,z),kk=cr(v,k),n=z.map((x,i)=>x+k[i]+kk[i]/(1+c)),h=dt(f,u),q=f.map((x,i)=>x-h*u[i]),m=Math.hypot(...q)
   return 57.2958*Math.atan2(dt(cr(n,q),u)/m,dt(n,q)/m)}
  const lt={};for(const p in PAR){const t=hum[p].map(x=>torcao(p,x[1],x[2])).filter(x=>x!==null);lt[p]=[pct(t,.001)-10,pct(t,.999)+10];console.log(p,'torção humana',[.001,.01,.5,.99,.999].map(q=>pct(t,q).toFixed(0)).join(' '),'limite',lt[p].map(x=>x.toFixed(0)).join('..'))}
+ const reto=hum['braço'].filter(x=>ang(x[1],x[2])<30).map(x=>torcao('braço',x[1],x[2])).filter(x=>x!==null),lr=[pct(reto,.01)-3,pct(reto,.99)+3]
+ console.log('braço quase esticado (10° a 30° de dobra)',reto.length,'pares, limite',lr.map(x=>x.toFixed(0)).join('..'))
+ // E depende do rumo: com o cotovelo acima do ombro, o antebraço não pende. Compara com quem tem o braço a até 30° dali; clipe a clipe, 99% das pessoas passam sem folga e 99,9% com 18°.
+ const giros=hum['braço'].map(x=>[x[1],torcao('braço',x[1],x[2])]).filter(x=>x[1]!==null),memo=new Map()
+ const faixaEm=u=>{const k=u.map(x=>Math.round(x*40)).join();if(!memo.has(k)){let t=[];for(let c=30;t.length<60&&c<=60;c+=10)t=giros.filter(x=>dt(x[0],u)>Math.cos(c/57.2958)).map(x=>x[1]);memo.set(k,t.length<60?lt['braço']:[pct(t,.005)-8,pct(t,.995)+8])}return memo.get(k)}
+ // O rumo do osso tem uns 5° de incerteza e as capturas têm degraus: só acusa o que passa do limite ali e em volta.
+ const rumo=u=>{const a=cr(u,Math.abs(u[1])<.9?[0,1,0]:[1,0,0]),n=Math.hypot(...a),e=a.map(x=>x/n),f=cr(u,e),l=[u];for(const [x,y] of [[.087,0],[-.087,0],[0,.087],[0,-.087]])l.push(u.map((v,i)=>v+x*e[i]+y*f[i]))
+  return l.map(faixaEm).reduce((a,b)=>[Math.min(a[0],b[0]),Math.max(a[1],b[1])])}
+ // Recuo: quanto o cotovelo vai para trás do plano do tronco, conforme a altura dele. Com o braço na linha do ombro, 99% das pessoas param em 35°.
+ const alt=u=>57.2958*Math.acos(Math.max(-1,Math.min(1,-u[1]))),tras=u=>57.2958*Math.asin(Math.max(-1,Math.min(1,-u[2]))),recuos=[]
+ for(let e=0;e<=180;e+=5){const t=hum['braço'].filter(x=>Math.abs(alt(x[1])-e)<=10).map(x=>tras(x[1]));recuos.push(t.length<60?recuos.at(-1):pct(t,.995)+8)}
  const tr=[],ab={},J=r.jogo
  for(let i=0;i<J.length;i++){const [n,id,p,L,e,t,u,sem]=J[i];if(!PAR[p])continue;const f=J[i+1][6],to=torcao(p,u,f);let m=180;for(const w of hum[p]){const a=ang(w[1],u);if(a<m)m=Math.min(m,Math.max(a,ang(w[2],f)))}
-  const x=to===null?0:Math.max(lt[p][0]-to,to-lt[p][1]);const quebra=x>0,longe=m>45;if(!quebra&&!longe)continue
-  const k=sem+id+p+L,o=ab[k];if(o&&n-o.ate<=2){o.ate=n;if(m>o.d){o.d=m;o.pior=n}if(x>o.x){o.x=x;o.to=to}if(!o.e.includes(e))o.e.push(e)}else tr.push(ab[k]={sem,id,p,L,de:n,ate:n,d:m,x:Math.max(0,x),to,pior:n,e:[e]})}
- tr.sort((a,b)=>b.x-a.x||b.d-a.d);fs.writeFileSync(dir+'/membros.json',JSON.stringify({limite:lt,trechos:tr},null,1))
- for(const t of tr)console.log(`${t.x>0?'QUEBRADO':'DISTANTE'} ${t.id==='j'?'Pescador':'Melchior'} ${t.p==='braço'?'braço':'perna'} ${t.L==='Right'?'D':'E'} torção ${t.to===null?'-':t.to.toFixed(0)+'°'}${t.x>0?' ('+t.x.toFixed(0)+'° além do limite)':''}, a ${t.d.toFixed(0)}° da pessoa mais próxima q${t.de}-${t.ate} (pior ${t.pior}) ${t.e.join('/')}${t.sem===semente?'':' · luta '+t.sem}`)
+  const fx=p!=='braço'?lt[p]:[rumo(u),ang(u,f)<30?lr:lt[p]].reduce((a,b)=>[Math.max(a[0],b[0]),Math.min(a[1],b[1])]),x=to===null?0:Math.max(fx[0]-to,to-fx[1]);const rc=p==='braço'?tras(u)-recuos[Math.round(alt(u)/5)]:0,quebra=x>0||rc>0,longe=m>45;if(!quebra&&!longe)continue
+  const k=sem+id+p+L,o=ab[k];if(o&&n-o.ate<=2){o.ate=n;if(m>o.d){o.d=m;o.pior=n}if(x>o.x){o.x=x;o.to=to}if(rc>o.rc)o.rc=rc;if(!o.e.includes(e))o.e.push(e)}else tr.push(ab[k]={sem,id,p,L,de:n,ate:n,d:m,x:Math.max(0,x),rc:Math.max(0,rc),to,pior:n,e:[e]})}
+ tr.sort((a,b)=>Math.max(b.x,b.rc)-Math.max(a.x,a.rc)||b.d-a.d);fs.writeFileSync(dir+'/membros.json',JSON.stringify({limite:lt,trechos:tr},null,1))
+ for(const t of tr)console.log(`${t.x>0||t.rc>0?'QUEBRADO':'DISTANTE'} ${t.id==='j'?'Pescador':'Melchior'} ${t.p==='braço'?'braço':'perna'} ${t.L==='Right'?'D':'E'} torção ${t.to===null?'-':t.to.toFixed(0)+'°'}${t.x>0?' ('+t.x.toFixed(0)+'° além do limite)':''}${t.rc>0?', recuo '+t.rc.toFixed(0)+'° além':''}, a ${t.d.toFixed(0)}° da pessoa mais próxima q${t.de}-${t.ate} (pior ${t.pior}) ${t.e.join('/')}${t.sem===semente?'':' · luta '+t.sem}`)
  console.log(tr.length,'trechos com o membro em pose que ninguém faz,',tr.filter(t=>t.sem===semente).length,'na demo');if(tr.length)process.exitCode=1
 }finally{await nav.close()}

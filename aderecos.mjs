@@ -985,7 +985,15 @@ export function equip(scene,j,d){
     if(lancando)cabo[i].copy(pts[i])
     else if(recupera&&i===0)cabo[i].copy(right)
     else if(supergolpe&&p.t>=55&&i===Math.round(H*.65))cabo[i].copy(pts[i])
-    else seguir(pts[i],cabo[i],voando&&dt>0?.22:max(curso,dt>0?.3:0),transporte)
+    else{
+     // O meio do cabo conserva a inércia no primeiro instante da interrupção.
+     if(cancelou){
+      const peso=.28*sin(PI*i/H)
+      transporte.multiplyScalar(1-peso)
+      pts[i].lerp(meio.copy(cabo[i]).add(transporte),peso)
+     }
+     seguir(pts[i],cabo[i],voando&&dt>0?.22:max(curso,dt>0?.3:0),transporte)
+    }
    }
    cabo[H].copy(no)
    // O tronco recua mais rápido que o atraso da corda. Levar os dois

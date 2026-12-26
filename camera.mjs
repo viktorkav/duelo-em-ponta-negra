@@ -44,7 +44,7 @@ export function filmar(game,cam,a,b){
   baixo=.51*r+.35*v;perto=.54*r+.15*v
   pan=0
  }
- const retrato=final&&game[vencedor].estado==='vitoria'?ease((46-acabar)/31):0
+ const retrato=!game.revisao&&final&&game[vencedor].estado==='vitoria'?ease((46-acabar)/31):0
  const pts=[]
  let topo=2.13
  for(const ator of [a,b])for(const nome of pontos){
@@ -95,6 +95,9 @@ export function filmar(game,cam,a,b){
  for(const v of pts){
   v.applyMatrix4(cam.matrixWorldInverse)
   const caber=(x,y)=>max(v.z+abs(v.x)/(tang*cam.aspect*x),v.z+abs(v.y)/(tang*y))
+  // Na cópia de revisão, manter mãos e pés dos dois lutadores
+  // em quadro inclusive depois do nocaute.
+  if(game.revisao)abrir=max(abrir,caber(.84,.795))
   if(livre)abrir=max(abrir,caber(.88,final?.85:v.y>0?.725:.75))
   else{quer=max(quer,caber(.84,v.y>0?.715:.74));abrir=max(abrir,caber(.97,v.y>0?.8:.8))}
  }

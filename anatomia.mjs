@@ -2,7 +2,8 @@
 // rotações aqui são desvios da pose de repouso no referencial do tronco.
 import {prepararAlcance} from './alcance.mjs'
 import {prepararContorno} from './contorno.mjs'
-import {prepararPega,palmaCotovelo} from './pega.mjs'
+import {prepararPega,palmaCotovelo,dobraPunho} from './pega.mjs'
+import {faixaPorRumo,recuoPorAltura} from './giro.mjs'
 import * as T from 'three'
 import {apoioEsquerdo} from './maos.mjs'
 import {duasJuntas,assentarPalma,liberarDedos} from './apoios.mjs'
@@ -22,7 +23,7 @@ const erro=x=>x*x
 // vertical para o rumo atual do braço ou da coxa. Perto da extensão e
 // do polo superior a torção perde sentido, mas o par continua valendo.
 function torcaoPar(u,v,perna){
- if(u.y>.77||u.dot(v)>cos(25*rad))return null
+ if(u.y>.77||u.dot(v)>cos((perna?25:10)*rad))return null
  const k=u.z/(1-u.y),x=-u.x*k,y=u.z,z=1-u.z*k,s=perna?-1:1
  return atan2(s*((y*v.z-z*v.y)*u.x+(z*v.x-x*v.z)*u.y+(x*v.y-y*v.x)*u.z),
               s*(x*v.x+y*v.y+z*v.z))/rad
@@ -42,13 +43,25 @@ function prepararPar(perna,s,pos,pares){
   const valores=pares.map(([u,v])=>torcaoPar(u,v,perna)).filter(t=>t!==null).sort((a,b)=>a-b)
   const i=Math.round((valores.length-1)*.001)
   pares.faixa=[valores[i]-9.7,valores[valores.length-1-i]+9.7]
+  // Braço quase esticado: o giro que ninguém faz lê como cotovelo
+  // dobrado ao contrário. Faixa de 1 a 99%, que abre de 32° a 44°.
+  const retos=perna?[]:pares.filter(([u,v])=>u.angleTo(v)<30*rad).map(([u,v])=>torcaoPar(u,v)).filter(t=>t!==null).sort((a,b)=>a-b)
+  const k=Math.round((retos.length-1)*.01)
+  pares.reta=retos.length?[retos[k],retos[retos.length-1-k]]:null
+  if(!perna)pares.recuo=recuoPorAltura(pares.map(([u])=>u))
+  if(!perna)pares.rumo=faixaPorRumo(pares.map(([u,v])=>[u,torcaoPar(u,v)]).filter(x=>x[1]!==null),pares.faixa)
   pares.n=pares.length
+ }
+ const limites=(u,flex)=>{
+  if(!pares.reta)return pares.faixa
+  const k=limitar((flex-32)/12,0,1),[x,y]=pares.rumo(u),[m,n]=pares.reta
+  return [max(x,m+(pares.faixa[0]-m)*k),min(y,n+(pares.faixa[1]-n)*k)]
  }
  let ultimo=0
  function erroPar(x,y){
   projetar(x,a);projetar(y,b)
   const t=torcaoPar(a,b,perna)
-  const desvio=t===null?0:excesso(t,...pares.faixa)
+  const desvio=max(t===null?0:excesso(t,...limites(a,a.angleTo(b)/rad)),pares.recuo?pares.recuo(a)-3:0)
   if(desvio>0)return desvio
   // A faixa de torção depende do rumo. Só valem amostras cujo
   // primeiro segmento caiba no cone de 44,85° em torno de a.
@@ -72,8 +85,9 @@ function prepararPar(perna,s,pos,pares){
   for(const p of pares){
    const d=min(a.dot(p[0]),b.dot(p[1]))
    if(d<=m)continue
+   if(pares.recuo&&pares.recuo(p[0])>0)continue
    const t=torcaoPar(p[0],p[1],perna)
-   if(t!==null&&excesso(t,...pares.faixa))continue
+   if(t!==null&&excesso(t,...limites(p[0],p[0].angleTo(p[1])/rad)))continue
    m=d;par=p
   }
   return par.map(voltar)
@@ -89,6 +103,8 @@ function folga(a,b,c,d){
  const h=limitar((y*t+n)/z,0,1)
  return w.addScaledVector(u,limitar((y*h-m)/x,0,1)).addScaledVector(v,-h).length()
 }
+// Eixos espalhados na esfera, para girar o braço inteiro.
+const EIXOS=Array.from({length:26},(_,i)=>{const y=1-(i+.5)/13,r=Math.sqrt(1-y*y),f=i*2.399963;return new T.Vector3(r*cos(f),y,r*sin(f))})
 function prepararMembro(id,lado,perna,all,repouso,pos,alcance){
  const s=lado==='Left'?1:-1,j=id==='j'
  const {erroPar,vizinho}=prepararPar(perna,s,pos,perna?alcance.pares.coxa:alcance.pares.braco)
@@ -108,6 +124,7 @@ function prepararMembro(id,lado,perna,all,repouso,pos,alcance){
  // Normal da palma no repouso, para medir a mão contra a dobra do cotovelo.
  const palma=perna?null:elo(lado+'HandPinky1',lado+'HandIndex1').cross(elo(c,d)).normalize()
  if(palma&&palma.dot(alto)>0)palma.negate()
+ const polegar=perna?null:elo(lado+'HandPinky1',lado+'HandIndex1').normalize()
  const natural=horizontal.clone().multiplyScalar(cos(centro*rad)).addScaledVector(vertical,sin(centro*rad)).projectOnPlane(u).normalize()
  const ombro=perna?[-69,50]:[-117,87],flexMax=perna?131:j?146:152
  const dobrar=perna?[-49,55]:j?[-114,73]:[-118,65]
@@ -123,9 +140,27 @@ function prepararMembro(id,lado,perna,all,repouso,pos,alcance){
  let anterior,atual,antes,ultimoTick
  const segura=p=>!j&&(s===-1||apoioEsquerdo(p)>0)
  // Quanto a palma passa do giro que um antebraço alcança, em graus.
- function passaGiro(x,y,mao){
+ // Perto do meio da faixa proibida os dois lados distam quase igual:
+ // manter o lado do quadro anterior, senão o antebraço vira de uma vez.
+ function passaGiro(x,y,mao,choque){
+  const lado=anterior?.lado??0
   const g=palmaCotovelo(x,y,palma.clone().applyQuaternion(mao),s)
-  return (g<-5?-5-g:g>169?169-g:0)*T.MathUtils.smoothstep(x.angleTo(y)/rad,20,30)
+  let falta=g<-5?-5-g:g>169?169-g:0
+  if(falta*lado<0&&abs(falta)>50)falta+=lado*186
+  falta*=T.MathUtils.smoothstep(x.angleTo(y)/rad,5,10)
+  // Ao dobrar um braço que vinha esticado, a mão gira em alguns quadros.
+  const ant=anterior?.falta??0
+  return choque||!anterior?falta:limitar(falta,ant-80,ant+80)
+ }
+ // Punho dobrado para o lado, ou além da flexão, volta ao limite girando
+ // só a mão, em torno da própria palma. A mão no chão continua deitada.
+ function endireitar(mao){
+  const f=w.clone().applyQuaternion(mao),n=palma.clone().applyQuaternion(mao),d=polegar.clone().applyQuaternion(mao)
+  n.addScaledVector(f,-n.dot(f)).normalize();d.addScaledVector(f,-d.dot(f)).addScaledVector(n,-d.dot(n)).normalize()
+  const [lado,flexao]=dobraPunho(v,f,n,d),a=lado-limitar(lado,-16,27),b=flexao-limitar(flexao,-64,39)
+  if(a)mao.premultiply(rodar(f.clone().cross(d).normalize(),a))
+  if(b)mao.premultiply(rodar(f.clone().cross(n).normalize(),-b))
+  return !!(a||b)
  }
  function gravar(){
   cadeia[0].quaternion.copy(atual.local)
@@ -145,17 +180,39 @@ function prepararMembro(id,lado,perna,all,repouso,pos,alcance){
   for(let i=0;i<3;i++)amostra[i].copy(cadeia[i].quaternion)
   amostra[3].copy(clavicula)
   const origem=P.clone().multiply(clavicula)
+  // Na soltura do cetro, a mão livre fica atrás da rotação do
+  // tronco. Distribuir o recuo pelo ombro e pelo cotovelo antes de
+  // validar o par, sem atrasar a mão que acerta o adversário.
+  const solta=!j&&!perna&&s===1&&anterior&&(
+   p.estado==='base'&&p.anterior==='bloqueio'&&p.t<5||
+   p.estado==='varrida'&&p.t>=14&&p.t<=24||
+   p.estado==='cometa'&&p.t>=42&&p.t<=47||
+   p.estado==='surpresa'&&p.t<=10)
+  if(solta)superior.quaternion.copy(anterior.local.clone().rotateTowards(superior.quaternion,(p.estado==='varrida'?35:27)*rad))
   const primeiro=origem.clone().multiply(superior.quaternion).multiply(inverter(A))
   const segundo=A.clone().multiply(inferior.quaternion).multiply(inverter(B))
+  if(solta)segundo.copy(anterior.meio.clone().rotateTowards(segundo,32*rad))
   const ultimo=B.clone().multiply(ponta.quaternion).multiply(inverter(C))
   const antebraco=primeiro.clone().multiply(segundo),fim=antebraco.clone().multiply(ultimo)
   const cima=u.clone().applyQuaternion(primeiro),baixo=v.clone().applyQuaternion(antebraco)
   let flex=cima.angleTo(baixo)/rad
-  if(queda&&!erroPar(cima,baixo)){
+  // Abrir a dobra antes de procurar uma órbita. Uma rotação conjunta
+  // dos dois ossos nunca conseguiria aliviar um cotovelo já fechado.
+  if(!perna&&j&&flex>139){
+   const solta=Q().rotateTowards(alinhar(baixo,cima),(flex-139)*rad)
+   baixo.applyQuaternion(solta);antebraco.premultiply(solta);fim.premultiply(solta)
+   flex=139
+  }
+  // Se a busca vinha segurando o braço longe da pose de origem, voltar a
+  // ela passando pela própria busca, que limita o giro de cada quadro.
+  const salto=anterior&&!perna&&!choque?max(angulo(anterior.local,superior.quaternion),angulo(anterior.meio,segundo)):0
+  // Palma fora do giro também passa pela busca: lá o antebraço divide a
+  // correção, que inteira na mão torceria o punho.
+  if(queda&&salto<50&&(!perna||!alcance[a].distancia(cima))&&!erroPar(cima,baixo)&&(perna||!passaGiro(cima,baixo,fim,choque))){
    if(!perna){
-    const falta=passaGiro(cima,baixo,fim)
-    if(falta){
-     ponta.quaternion.copy(inverter(B)).multiply(inverter(antebraco)).multiply(rodar(baixo,s*falta)).multiply(fim).multiply(C)
+    const mao=B.clone().multiply(ponta.quaternion).multiply(inverter(C))
+    if(endireitar(mao)){
+     ponta.quaternion.copy(inverter(B)).multiply(mao).multiply(C)
      ponta.updateMatrixWorld(true)
     }
    }
@@ -179,9 +236,24 @@ function prepararMembro(id,lado,perna,all,repouso,pos,alcance){
   const posA=proteger&&ponto(superior),posC=proteger&&ponto(ponta)
   const comprimento=proteger&&posA.distanceTo(ponto(inferior))
   const volumes=proteger&&[[ponto(all.Hips),ponto(all.Spine2),.307],[ponto(all.Spine2),ponto(all.Neck),.288],[ponto(all[a.replace('Arm','UpLeg')]),ponto(all[a.replace('Arm','Leg')]),.23]]
-  const direcaoMao=w.clone().applyQuaternion(fim)
+  const direcaoMao=w.clone().applyQuaternion(fim),normalMao=!perna&&palma.clone().applyQuaternion(fim)
   const guarda=perna&&['base','defesa','vitoria'].includes(p.estado)
+  if(guarda&&flex>20){
+   // Limitar também a abertura do pé em relação à bacia, antes
+   // de alinhar o joelho. A rotação é em torno do eixo do tronco.
+   const centro=all.Hips.getWorldPosition(V())
+   const inv=P.clone().multiply(all.Hips.getWorldQuaternion(Q()).invert())
+   const up=all.Spine2.getWorldPosition(V()).sub(centro).applyQuaternion(inv).normalize()
+   const lat=all.LeftUpLeg.getWorldPosition(V()).sub(all.RightUpLeg.getWorldPosition(V())).applyQuaternion(inv).projectOnPlane(up).normalize()
+   const ang=atan2(direcaoMao.dot(lat)*s,direcaoMao.dot(lat.clone().cross(up)))/rad
+   const delta=limitar(ang,-15,52)-ang
+   if(delta){
+    const q=rodar(up,delta*s)
+    direcaoMao.applyQuaternion(q);fim.premultiply(q)
+   }
+  }
   const apoio=perna&&flex>20&&(guarda||p.estado==='levantar'&&!j&&ponta.getWorldPosition(V()).y<.19)
+  const pega=!perna&&!j&&s===-1&&!queda
   let melhor=Infinity,solucao,menorMargem=Infinity,maisProxima=0
   // Uma rotação comum dos dois segmentos em volta da linha que une os
   // extremos preserva o alcance. Procurar primeiro sem mover a junta.
@@ -206,10 +278,16 @@ function prepararMembro(id,lado,perna,all,repouso,pos,alcance){
     custo+=2e6*erro(guarda?excesso(ang,-24,26):excesso(ang,-40.8,45.8))
    }
    if(custo>melhor)return
-   custo+=3000*erro(alcance[a].distancia(x))
+   custo+=(perna&&p.estado==='baixo'?250000:3000)*erro(alcance[a].distancia(x))
+   // Girar o cotovelo da mão que segura o cetro muda a palma contra ele.
+   if(pega){
+    const g=palmaCotovelo(x,y,normalMao,s)
+    custo+=5000*erro(excesso(g,-10,172))*T.MathUtils.smoothstep(x.angleTo(y)/rad,5,10)
+   }
    if(custo>melhor)return
    const margem=erroPar(x,y)
-   if(margem){
+   // A pega já pesou o cotovelo contra a palma: não desfazer por um grau.
+   if(margem>(pega?1.5:0)){
     if(margem<menorMargem){menorMargem=margem;maisProxima=orbita}
     return
    }
@@ -288,6 +366,8 @@ function prepararMembro(id,lado,perna,all,repouso,pos,alcance){
      }
     }
     if(anterior)repartir(limitar(anterior.y,...dobrar))
+    // Preso na repartição anterior com o punho no limite: sair aos poucos.
+    if(anterior&&!perna&&melhor>20000)for(const d of [-36,-18,-9,9,18,36])repartir(limitar(anterior.y+d,...dobrar))
    }
    const naturalTw=limitar(ideal,...ombro),originalTw=limitar(torcao,...ombro)
    testar(naturalTw)
@@ -305,9 +385,28 @@ function prepararMembro(id,lado,perna,all,repouso,pos,alcance){
   if(!solucao){
    // Nenhuma órbita viável. Ceder apenas o trecho necessário do
    // alcance em direção ao par real mais próximo e levar a mão junto.
-   const [a,b]=vizinho(cima,baixo),r=alinhar(cima,a),q=alinhar(baixo,b)
+   const [va,vb]=vizinho(cima,baixo),r=alinhar(cima,va),q=alinhar(baixo,vb)
    const inicio=cima.clone(),final=baixo.clone()
+   // No braço, primeiro girar os dois segmentos juntos: conserva a dobra
+   // do cotovelo. O par vizinho só entra se nenhum giro de até 60° servir.
+   // Entre os giros pequenos vale o que menos salta do quadro anterior.
+   let junto=null,nota=Infinity,teto=60
+   if(!perna)for(let g=4;g<=teto;g+=4){
+    for(const e of EIXOS){
+     const t=rodar(e,g)
+     x.copy(inicio).applyQuaternion(t);y.copy(final).applyQuaternion(t)
+     if(erroPar(x,y))continue
+     const n=20*alcance[a].distancia(x)+(anterior?x.angleTo(u.clone().applyQuaternion(P.clone().multiply(superior.parent.quaternion).multiply(anterior.local).multiply(inverter(A))))/rad:g)
+     if(n+g*.5<nota){nota=n+g*.5;junto=[e,g]}
+    }
+    if(junto&&teto===60)teto=min(59,g+24)
+   }
    function aproximar(t){
+    if(junto){
+     const k=rodar(junto[0],junto[1]*t)
+     cima.copy(inicio).applyQuaternion(k);baixo.copy(final).applyQuaternion(k)
+     return !erroPar(cima,baixo)
+    }
     cima.copy(inicio).applyQuaternion(Q().slerp(r,t))
     baixo.copy(final).applyQuaternion(Q().slerp(q,t))
     return !erroPar(cima,baixo)
@@ -329,12 +428,29 @@ function prepararMembro(id,lado,perna,all,repouso,pos,alcance){
   // a mão do cetro já chega resolvida por prepararPega.
   if(!perna&&(queda||!segura(p))){
    const r=origem.clone().multiply(atual.local).multiply(inverter(A)),q=r.clone().multiply(atual.meio)
-   const falta=passaGiro(u.clone().applyQuaternion(r),v.clone().applyQuaternion(q),q.clone().multiply(atual.mao))
+   const falta=passaGiro(u.clone().applyQuaternion(r),v.clone().applyQuaternion(q),q.clone().multiply(atual.mao),choque)
+   atual.lado=Math.sign(falta);atual.falta=falta
    if(falta){
-    const meta=limitar(atual.y+falta/2,...dobrar),a=meta-atual.y
+    // Metade para cada um, desde que a mão não passe do giro do punho.
+    const mao=eixo(atual.mao,w)*s+falta
+    const meta=limitar(atual.y+limitar(falta/2,mao-pulso[1]+3,mao-pulso[0]-3),...dobrar),a=meta-atual.y
     atual.meio.multiply(rodar(v,s*a));atual.y=meta
     atual.mao.premultiply(rodar(v,s*(falta-a)))
    }
+  }
+  if(!perna){
+   // Preparar a palma para o apoio sem inverter a mão enquanto o
+   // cotovelo quase esticado troca de plano.
+   // Na volta da varrida, o pulso acompanha o giro do antebraço
+   // em vez de completar a mudança de lado em um quadro.
+   const volta=!j&&p.estado==='varrida'&&p.t>=28
+   if(s===-1&&anterior&&(j&&p.estado==='rasteira'&&p.t<14||volta)){
+    const base=origem.clone().multiply(atual.local).multiply(inverter(A)).multiply(atual.meio)
+    const anteriorMao=origem.clone().multiply(anterior.local).multiply(inverter(A)).multiply(anterior.meio).multiply(anterior.mao)
+    const alvo=base.clone().multiply(atual.mao)
+    atual.mao.copy(inverter(base)).multiply(anteriorMao.rotateTowards(alvo,(volta?27:43)*rad))
+   }
+   endireitar(atual.mao)
   }
   gravar()
  }
@@ -405,7 +521,7 @@ function prepararMembro(id,lado,perna,all,repouso,pos,alcance){
    return erroPar(x,y)+alcance[a].distancia(x)+max(0,x.angleTo(u)/rad-flexMax)+max(0,x.angleTo(y)/rad-flexMax)
   }
  }
- return {cadeia,aplicar,registrar,admitir,avaliar,palma,repousoMao:C,assentar:perna?assentar:null}
+ return {cadeia,aplicar,registrar,admitir,avaliar,palma,polegar,repousoMao:C,assentar:perna?assentar:null}
 }
 
 // Com a coxa quase junto ao peito, a última parte da flexão vem da
@@ -587,7 +703,7 @@ function prepararTronco(all,repouso,pos,alcance,id){
     clav.updateMatrixWorld(true)
    }
    if(curva&&l==='Right'){
-    const w=max(0,1-abs(p.t-23)/2)
+    const w=max(0,1-abs(p.t-23)/3)*.36
     clav.quaternion.multiply(Q().setFromEuler(new T.Euler(.5*w,0,-.3*w)))
     clav.updateMatrixWorld(true)
    }
@@ -602,8 +718,9 @@ function prepararTronco(all,repouso,pos,alcance,id){
     // A empunhadura sobe acima da coxa ao baixar a guarda.
     if(id==='d'&&(p.estado==='bloqueio'||p.estado==='defesa')){
      const ombro=ponto(a)
-     alvo.y=max(alvo.y,ombro.y-.102)+.09
-     alvo.z-=.025*p.dir;alvo.x+=.071*p.dir
+     const guarda=p.estado==='defesa'?T.MathUtils.smoothstep(p.t,0,5):1
+     alvo.y+=guarda*(max(0,ombro.y-.102-alvo.y)+.09)
+     alvo.z-=.025*p.dir*guarda;alvo.x+=.071*p.dir*guarda
     }
     if(p.estado==='cometa'){
      const ergue=T.MathUtils.smoothstep(p.t,44,46)*(1-T.MathUtils.smoothstep(p.t,48,49))
@@ -631,6 +748,17 @@ function prepararTronco(all,repouso,pos,alcance,id){
     const recua=limitar((p.t-38)/5,0,1)*limitar((49-p.t)/4,0,1)
     alvo.x-=.12*p.dir*recua
    }
+   if(p.estado==='varrida'&&l==='Left'&&p.t>=13&&p.t<=23){
+    // A esquerda larga o cetro antes da descida. O cotovelo puxa
+    // o punho por fora do peito, com espaço para passar pelo joelho.
+    const u=limitar((p.t-13)/10,0,1)
+    const ang=(30-190*u)*rad
+    const fora=sin(PI*u),peso=T.MathUtils.smoothstep(p.t,13,14)*(1-T.MathUtils.smoothstep(p.t,20,23))
+    const raio=.52-.044*fora
+    const deslocamento=V().set(p.dir*raio*cos(ang),raio*sin(ang),-p.dir*(.16+0.17*fora))
+    alvo.lerp(ponto(a).add(deslocamento),peso)
+    polo.normalize().lerp(V().set(p.dir*sin(ang),-cos(ang),-0.6*p.dir),peso)
+   }
    if(p.estado==='varrida'&&l==='Right'){
     const abre=limitar((p.t-21)/5,0,1)*limitar((37-p.t)/6,0,1)
     alvo.x+=.24*p.dir*abre
@@ -650,24 +778,22 @@ function prepararTronco(all,repouso,pos,alcance,id){
     clav.updateMatrixWorld(true)
    }
    if(curva&&l==='Right'){
-    const peso=limitar((p.t-9)/4,0,1)*limitar((25-p.t)/4,0,1)
+    const peso=limitar((p.t-9)/4,0,1)*limitar((26-p.t)/2,0,1)
     const ombro=ponto(a),r=ombro.distanceTo(ponto(b))+ponto(b).distanceTo(ponto(c))-.009
     const abre=Math.sqrt(max(.035,r*r-(ombro.y-.069)**2))
     const lateral=0.88
     const dir=V().set(-Math.sqrt(1-lateral*lateral)*p.dir,0,lateral*p.dir)
     const marca=ombro.clone().addScaledVector(dir,abre)
     marca.y=.069
-    const sai=limitar((p.t-18)/4,0,1)
-    // O calcanhar da mão sai antes das pontas. Preservar a marca
-    // na areia enquanto o peito sobe, sem arrastar a palma com ele.
-    if(sai&&p.t<=22){
-     const solta=limitar((p.t-21)/2,0,1)
-     marca.x=ponto(all.Hips).x-(.78-.27*solta)*p.dir
-     marca.z=.43*p.dir
-     const dist=(marca.x-ombro.x)**2+(marca.z-ombro.z)**2
-     marca.y=max(.069+.28*sai*sai,ombro.y-Math.sqrt(max(.035,r*r-dist)))
+    // Depois do apoio, a mão sobe num arco em direção à guarda.
+    // Referência na bacia para não seguir o giro brusco do ombro.
+    if(p.t>19){
+     const u=limitar((p.t-18)/7,0,1)
+     marca.x=ponto(all.Hips).x+(-.82+1.14*u*u*(.72*u+.28))*p.dir
+     marca.z=(.50+.078*Math.sin(PI*u))*p.dir
+     const livre=ombro.y-Math.sqrt(max(.01,(r-.003)**2-(marca.z-ombro.z)**2-(marca.x-ombro.x)**2))
+     marca.y=max(.069,min(.09+.53*u,livre))
     }
-    if(p.t===23)marca.y=.285
     alvo.lerp(marca,peso)
     // A mão já chega por fora da bota que recolhe.
     const arco=limitar((p.t-5)/3,0,1)*limitar((13-p.t)/3,0,1)
@@ -742,7 +868,7 @@ export function prepararAnatomia(id,all,cap,dobrar,apoiarCetro,ancorar){
  const membros=['Left','Right'].flatMap(lado=>[true,false].map(perna=>prepararMembro(id,lado,perna,all,repouso,pos,alcance)))
  const contornar=prepararContorno(id,all,membros)
  const braco=membros[3]
- const acomodar=id==='d'&&prepararPega(all,braco.palma.clone().applyQuaternion(inverter(braco.repousoMao)),braco.avaliar)
+ const acomodar=id==='d'&&prepararPega(all,braco.palma.clone().applyQuaternion(inverter(braco.repousoMao)),braco.polegar.clone().applyQuaternion(inverter(braco.repousoMao)),braco.avaliar)
  const entrada=[...membros.flatMap(m=>m.cadeia),all.LeftToeBase,all.RightToeBase,all.Spine,all.Spine1,all.Spine2,all.Neck,all.Head,all.LeftShoulder,all.RightShoulder].map(b=>[b,Q()])
  let pronto=false,estado,tempo,quadro
  return {
@@ -751,7 +877,7 @@ export function prepararAnatomia(id,all,cap,dobrar,apoiarCetro,ancorar){
   antecipar(p){
    if(dobrar&&(p.estado==='agarrado'||p.estado==='dano'&&p.atingidoPor==='agarrao'&&p.t===1))dobrar(p)
   },
-  aplicar(tick,p){
+  aplicar(tick,p,rival){
    // Na pausa de impacto o relógio da cena ainda corre. Conservar o
    // mesmo predecessor até o próprio lutador avançar uma amostra.
    if(tick<quadro||!p.dur||p.estado!==estado||p.t!==tempo)quadro=tick
@@ -767,7 +893,7 @@ export function prepararAnatomia(id,all,cap,dobrar,apoiarCetro,ancorar){
     dobrar(p)
    }else tronco(p,bacia)
    apoiarCetro?.(p,tick)
-   if(acomodar)acomodar(p,quadro,queda||p.estado==='nocaute')
+   if(acomodar)acomodar(p,quadro,queda||p.estado==='nocaute',rival)
    const choque=p.t===1&&['dano','bloqueio','agarrado','nocaute'].includes(p.estado)
    for(const m of membros)m.aplicar(quadro,choque,p,tick,queda)
    for(const m of membros)m.assentar?.(quadro,choque,p,tick,queda)

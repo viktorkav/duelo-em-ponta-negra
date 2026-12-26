@@ -4,8 +4,9 @@ import {V,fase} from './curvas-peso.mjs'
 // devolvem o movimento ao voo primeiro. As extremidades seguem depois.
 export function reagir({p,t,raiz,qs,coluna,mirar,pe}){
  const g=p.atingidoPor,rei=p.id==='d'
+ const sobe=g==='ascensao',chute=g==='salto'
  const baixo=g==='rasteira'||g==='varrida',astro=g==='astro',fim=g==='especial'&&p.estado==='nocaute'
- if(t>=(astro?15:11)||!baixo&&!astro&&!fim&&g!=='devolucao')return false
+ if(t>=(astro?15:11)||!baixo&&!astro&&!fim&&!sobe&&!chute&&g!=='devolucao')return false
  const corpo=qs.map(q=>q.clone()),centro=raiz.clone()
  const ar=p.y/170,contra=p.contra?9:0
  const bracos=(e,f,d,h)=>{
@@ -27,6 +28,13 @@ export function reagir({p,t,raiz,qs,coluna,mirar,pe}){
    perna(10,.73,.43,-27);perna(18,-.43,.20)
    bracos([.69,.17,.68],[.48,.83,.4],[-.7,-.51,-.55],[-.38,-.82,.36])
   }
+ }else if(sobe){
+  raiz.set(0,.98+ar,-.12)
+  // A bacia acompanha o impacto de baixo para cima. Os joelhos
+  // seguem à frente do quadril, sem dobrar o dorso sobre a coxa.
+  coluna([-31-contra,9,-6],[-43-contra,-12,-11],[-55-contra,-10,-9],0)
+  perna(10,.49,.46,-18);perna(18,.12,.24,4)
+  bracos([.66,-.4,-.46],[.26,-.79,.57],[-.81,-.46,-.27],[-.64,-.72,.24])
  }else if(astro){
   raiz.set(0,.64+ar,-.12)
   coluna([35,-19,9],[77+contra,-31,12],[84+contra,-13,2],0)

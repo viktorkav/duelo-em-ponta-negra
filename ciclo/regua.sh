@@ -7,7 +7,8 @@ rm -f "$dir"/*.jpg "$dir"/*.json "$dir"/luta.mp4
 date > "$dir/hora"
 node montar.mjs || { echo "RÉGUA FALHOU: montagem"; exit 1; }
 nomes=(); pids=()
-rodar(){ nomes+=("$1"); shift; "$@" > "$log/${nomes[${#nomes[@]}-1]}.log" 2>&1 & pids+=($!); }
+# No máximo 4 provas por vez: com 11 abertas juntas, o Mac do Victor travava.
+rodar(){ while [ "$(jobs -rp | wc -l)" -ge 4 ]; do sleep 0.2; done; nomes+=("$1"); shift; "$@" > "$log/${nomes[${#nomes[@]}-1]}.log" 2>&1 & pids+=($!); }
 rodar abertura shasum -a 256 -c ciclo/abertura.sha256
 rodar regras node teste.mjs
 rodar luta node provas.mjs luta "$dir"
@@ -33,6 +34,7 @@ rodar coluna node coluna.mjs "$dir"
 rodar apoio node apoio.mjs "$dir"
 rodar malha node malha.mjs "$dir"
 rodar palma node palma.mjs "$dir"
+rodar punho node punho.mjs "$dir"
 colher
 # O desempenho roda sozinho para não disputar a GPU com as outras provas.
 node provas.mjs desempenho "$dir" > "$log/desempenho.log" 2>&1 || { falhou=1; echo "RÉGUA FALHOU: desempenho"; tail -n 8 "$log/desempenho.log"; }

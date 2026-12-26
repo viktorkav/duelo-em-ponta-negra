@@ -70,6 +70,8 @@ O Claude Opus 5.6 conduziu o ciclo e fez a crítica visual. O GPT-6.3 Astra escr
 
 `npm run regua` joga lutas inteiras e reprova pose impossível: cotovelo, joelho, punho, coluna, pé que afunda na areia, tarrafa que escapa da mão. Também mede o tempo de cada quadro. Ela foi feita num Mac e precisa do Chromium do Playwright (`npx playwright-core install chromium`). Em máquina mais lenta, a parte de desempenho pode reprovar sem haver defeito no jogo.
 
+A [revisão das articulações](ciclo/CONFRONTO.md) mostra o que mudou em cada golpe e no quadro 17 da entrada do Pescador. Com o Chromium do Playwright, FFmpeg e FFprobe instalados, rode `bash ciclo/gerar-confronto.sh` para gerar os dois rounds a 25% da velocidade. O vídeo e o índice de quadros ficam em `ciclo/provas/confronto/final/`.
+
 ## Movimentos
 
 Os golpes, as reações e as quedas partem de capturas da [Mixamo](https://www.mixamo.com/), da Adobe, ajustadas por código para o corpo dos lutadores. Elas estão em `jogo/movimentos.json`, já convertidas, e **seguem os termos da Adobe, não a licença deste repositório**. Para trocar um movimento, baixe com a sua conta os FBX listados em `elenco.json` e o novo, ponha tudo na pasta `fbx/` e rode `blender -b -P converter.py`. No `elenco.json`, `magia/standing idle` aponta para `fbx/magia/standing idle.fbx`, e `heroi:87`, para o arquivo de `fbx/heroi/` com `__87__` no nome.

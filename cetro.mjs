@@ -12,11 +12,11 @@ const alto=[0,-.04,1.14,-9,0,-8,-9,-4, 48,104,184,50,113,.18,-.62]
 const fundo=[0,.07,.79,48,9,6,4,17, -35,-37,11,-66,-19,.27,-.58]
 const arcos={
  estoca:[
-  [5,-.09,1.09,-5,-9,-12,-10,2, -21,4,41,-36,5,.26,-.61],
-  [11,-.17,1.12,-10,-13,5,-12,-2, -14,7,8,-48,10,.59,-1.21],
-  [15,-.11,1.13,-7,4,13,-10,-3, -34,1,3,-36,17,.74,-1.12],
-  [18,-.06,1.05,3,26,15,-13,-3, -27,-4,-2,-92,12,.85,-1.15],
-  [20,-.19,1.02,-3,18,18,-10,-2, -23,-7,-4,-116,-57,1.03,-1.31],
+  [5,-.09,1.09,-5,-9,-12,-10,2, -21,4,41,-36,5,.30,-.50],
+  [11,-.17,1.12,-10,-13,5,-12,-2, -14,7,8,-48,10,.66,-1.0],
+  [15,-.11,1.13,-7,4,13,-10,-3, -34,1,3,-36,17,.81,-.92],
+  [18,-.06,1.05,3,26,15,-13,-3, -27,-4,-2,-92,12,.92,-.95],
+  [20,-.19,1.02,-3,18,18,-10,-2, -23,-7,-4,-116,-57,1.08,-1.16],
   [21,.15,.92,19,29,52,-8,0, 1,-4,5,-134,-101,.62,-1.14],
   [26,.17,.91,20,29,51,-8,0, 1,-4,13,-137,-105,.62,-1.14],
   [29,.17,.87,22,28,50,-9,1, 1,-5,4,-139,-107,.62,-1.14],
@@ -101,7 +101,7 @@ export function conduzir(p,centro,globais,indices,zero,links){
  alinhar(4,rot(lean*.42,peito*.43,roll*.45))
  alinhar(5,rot(face,10,roll*.21),.96)
  const janela=(a,b,c,d)=>ease((t-a)/(b-a))*ease((d-t)/(d-c))
- const pega=k==='astro'?janela(9,15,46,54):k==='varrida'?janela(1,5,9,12):k==='estoca'?janela(0,5,9,14):k==='cometa'?janela(42,46,53,60):0
+ const pega=k==='astro'?janela(9,15,46,54):k==='varrida'?janela(1,5,9,12):k==='estoca'?janela(0,5,9,14):k==='cometa'?janela(40,46,53,60):0
  const abre=k==='astro'?janela(0,5,9,14):k==='chuva'?janela(10,18,51,66):k==='gancho'?janela(0,6,9,14):k==='cometa'?janela(2,8,18,23):janela(14,20,29,40)
  for(const [n,s,br,an,x,y] of [[7,1,l,g,.51,(k==='chuva'||k==='varrida')?-.19+.57*abre:-.19],[15,-1,r,f,rx,fx]]){
   // Ao passar o cabo por cima da cabeça a clavícula esquerda sobe
@@ -115,8 +115,8 @@ export function conduzir(p,centro,globais,indices,zero,links){
  }
  // A haste sai pelo lado do ombro direito e termina do outro lado
  // do joelho, sem inverter o giro na pausa de impacto.
- const passa=k==='varrida'?janela(22,28,31,37):0
- const lado=k==='varrida'?-.91*janela(9,14,15,18)+1.53*janela(18,25,32,39):0
+ const passa=k==='varrida'?janela(22,27,28,39):0
+ const lado=k==='varrida'?-.91*janela(9,14,15,18)+1.53*janela(18,25,33,41):0
  return {eixo:V(.025+lado,Math.sin(eixo*rad),Math.cos(eixo*rad)-3.7*passa).normalize(),pega,abre}
 }
 
@@ -154,7 +154,8 @@ export function passada(p,pe,avanco,inicio){
  // Na volta a ponta dianteira empurra. A bota traseira recebe
  // o peso antes de a outra deixar o chão. No astro o salto já acabou.
  const troca=c+Math.floor((d-c)*.5)
- const volta=k==='chuva'?(frente?v:ease((t-c-3)/(d-c))):
+ // Um pé recebe o peso antes da outra bota deixar a areia.
+ const volta=k==='chuva'?(frente?ease((t-c)/(troca-c)):ease((t-troca)/(d-troca))):
   frente?ease((t-troca)/(d-troca)):ease((t-c)/(troca-c))
  distancia=T.MathUtils.lerp(distancia,retorno,volta)
  altura+=(k==='chuva'?.18:frente?.13:.105)*Math.sin(Math.PI*volta)

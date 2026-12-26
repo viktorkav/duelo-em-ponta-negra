@@ -26,11 +26,15 @@ const socos={
 export function atuar(p,g,captada,tick){
  const {estado:k,id,ordem,atingidoPor:golpe}=p,j=id==='j',t=p.t-1
  const fase=(a,b)=>ease((t-a)/(b-a)),janela=(a,b,c,d)=>fase(a,b)*(1-fase(c,d))
- const ar=sin(tick*.135),onda=cos(tick*.135-.6)
+ // A respiração da comemoração acompanha o gesto. Seu ponto
+ // alto não pode depender do segundo em que saiu o nocaute.
+ const relogio=k==='vitoria'&&j?t:tick
+ const ar=sin(relogio*.135),onda=cos(relogio*.135-.6)
  if(socos[k]){
   const [,z,h,i,b,c,r,face,a,f,ombro,x]=curva(socos[k],t)
   const u=janela(2,7,13,21),baixo=k==='baixo'
-  g.tronco(z,h,i,b,c,r,face,-10,0)
+  const sobe=baixo?.057*janela(8,12,14,18):0
+  g.tronco(z,h+sobe,i,b,c,r,face,-10,0)
   g.orientar(14,rot(i,c+ombro,r-8*u))
   g.braco(15,a,f,x,-.14+.08*u-(k==='ganchoAlto'?.36*u:0))
   g.braco(7,-34-(baixo?35:25)*u,44+18*u,.49,-.09)
@@ -42,7 +46,10 @@ export function atuar(p,g,captada,tick){
   const baixo=p.abaixado||k==='agachado'||trava&&(['baixo','rasteira','varrida'].includes(golpe)||serie&&ordem%2===0)
   const golpeia=d=>trava?janela(-2+d,1+d,2+d,10+d)*(serie?.7+.1*ordem:1):0
   const c=golpeia(0),b=golpeia(1),h=golpeia(2)
-  const agacha=k==='agachado'||p.abaixado?1:baixo?.26+.74*h:0
+  // A bacia desce enquanto o joelho fecha. O bloqueio conserva
+  // a altura de quem já estava agachado antes do contato.
+  const entra=trava||p.anterior==='agachado'||p.anterior==='bloqueio'||p.anterior==='base'&&p.antT===0?1:ease(p.t/6)
+  const agacha=k==='agachado'||p.abaixado?entra:baixo?.26+.74*h:0
   const a=(j?.89:1.05)+.033*ar-.31*agacha-.105*h
   const inclina=(j?17:8)+19*agacha-(baixo?3:19)*b+3*onda
   g.tronco(-.052-.13*b+.033*onda,a,inclina,j?-15:12,(j?-21:18)+7*onda-13*c,4+8*c,9+2*ar-8*h,j?-12:8,12)
@@ -52,7 +59,7 @@ export function atuar(p,g,captada,tick){
   }else{
    g.braco(15,-39-7*b-17*agacha,26+7*c-41*agacha+5*onda,.08,-.57)
    g.braco(7,-56-15*b,28-25*agacha,.38,-.42)
-   captada.cetro=guia(59+6*onda-37*agacha-7*c,.98)
+   captada.cetro=guia(59+6*onda-37*agacha-7*c,.98*entra)
   }
   captada.altura=true
  }
@@ -101,10 +108,13 @@ export function atuar(p,g,captada,tick){
   captada.apoio=true
  }
  if(k==='quebra'){
-  const tranco=janela(-2,3,4,13),cansa=janela(5,16,25,45),abre=janela(-2,4,9,20)
+  captada.impacto=t===0
+  const tranco=janela(-4,0,4,13),cansa=janela(5,16,25,45),abre=janela(-4,0,9,20)
   g.tronco(-.13*tranco-.08*cansa,(j?.93:1.08)-(.31+.036*ar)*cansa,9-38*tranco+52*cansa+3*ar,j?-16:18,(j?-27:25)+17*tranco-14*cansa,
    7+13*tranco,5-36*tranco+(48+9*onda)*cansa,j?-9:12)
-  g.braco(7,-43+54*abre-(51+10*onda)*cansa,43+14*abre-(101+13*ar)*cansa,.45+.87*abre,.07)
+  // A guarda do Pescador cede pelo antebraço esquerdo. A mão
+  // acompanha o recuo do cotovelo sem subir de volta para o rosto.
+  g.braco(7,-43+54*abre-(51+10*onda)*cansa,43+(j?0:14)*abre-(101+13*ar)*cansa,.45+.87*abre,.07)
   g.braco(15,-69+46*abre-(58-8*ar)*cansa,31+25*abre-(76-9*onda)*cansa,.61+.83*abre,.31)
   if(!j)captada.cetro=guia(78-46*cansa,0,.87)
   captada.altura=true
@@ -113,14 +123,22 @@ export function atuar(p,g,captada,tick){
   const vence=k==='vitoria',peso=vence?fase(11,22):1-fase(55,83)
   const faz=vence?janela(5,17,17,33):janela(9,25,31,58)
   const curva=vence?fase(3,21):1-fase(49,84)
-  const i=(vence?-12:j?27:-7)*curva+7*onda*peso-9*faz
+  // Na saudação do Pescador, a elevação vem das pernas e do braço.
+  // Conservar o peito sobre a bacia durante a inspiração e o grito.
+  const sauda=j&&!vence
+  const i=sauda?9*curva+3*onda*peso-6*faz:(vence?-12:-7)*curva+7*onda*peso-9*faz
+  const nivel=sauda?4-5*curva+2*onda*peso:4-15*curva+6*onda*peso
   const altura=(j?.94:1.1)+(!j&&vence?.084*curva:0)-.12*(1-curva)*peso+.04*ar*peso+.074*faz
-  g.tronco(!j&&vence?.23*fase(10,25):.06*onda*peso,altura,i,j?-24:17,(j?-32:28)+(j?-17:16)*curva+11*ar*peso,4-15*curva+6*onda*peso,
-   4-21*curva+10*ar*peso-14*faz,j?-14:11)
+  g.tronco(!j&&vence?.23*fase(10,25):.06*onda*peso,altura,i,j?-24:17,(j?-32:28)+(j?-17:16)*curva+11*ar*peso,nivel,
+   sauda?4-9*curva+4*ar*peso-8*faz:4-21*curva+10*ar*peso-14*faz,j?-14:11)
   if(!vence||!j){
-   g.braco(15,-63+(j?-49:106)*curva+19*faz+7*onda*peso,29+(j?63:51)*curva+13*faz+9*ar*peso,.52,-.18)
+   // A saudação sobe com o cotovelo junto à costela. Cruzar
+   // 180° na dobra invertia o plano do punho durante o grito.
+   if(j)g.braco(15,-67+17*faz+5*onda*peso,38+11*curva+14*faz+4*ar*peso,.57,-.09)
+   else g.braco(15,-63+106*curva+19*faz+7*onda*peso,29+51*curva+13*faz+9*ar*peso,.52,-.18)
   }
-  g.braco(7,-42-68*curva-27*faz,39-(j?46:162)*curva+22*onda*peso,.41,-.12)
+  if(sauda)g.braco(7,-42-48*curva-19*faz,39-12*curva+10*onda*peso,.41,-.12+1.23*curva)
+  else g.braco(7,-42-68*curva-(j?10:27)*faz,39-(j?46:162)*curva+22*onda*peso,.41,-.12)
   if(!j)captada.cetro=guia(85+48*curva+11*ar*peso,0,.56)
   {
    const passo=vence?fase(10,25):fase(25,42)
@@ -132,10 +150,10 @@ export function atuar(p,g,captada,tick){
    captada.apoio=true
   }
  }
- if(k==='dano'&&j&&p.contra&&golpe==='estoca'){
+ if(k==='dano'&&j&&golpe==='estoca'){
   const susto=1-ease((t-9)/15)
   g.braco(15,-137,-26,.77,-.18,susto)
-  g.braco(7,-117,13,.87,-.14,susto)
+  g.braco(7,-117,-4,.87,-.14,susto)
  }
  if(k==='dano'&&!p.voo&&golpe!=='agarrao'&&t>=4){
   const u=ease((t-(p.contra?10:4))/Math.max(4,p.dur-(p.contra?11:5)))
@@ -150,6 +168,15 @@ export function atuar(p,g,captada,tick){
   }
  }
  if(k==='dano'&&!p.voo){
+  if(j&&golpe==='chuva'){
+   // Absorver a estrela com os braços abertos e retomar a guarda
+   // em arco, sem passar o antebraço por dentro do ombro.
+   const volta=fase(3,18)
+   g.braco(15,-125+55*volta,-49+93*volta,.76-.34*volta,.21-.32*volta)
+   g.perna(10,V(.28,.144+.19*(1-volta),.37),V(.6,.12,1),0,14)
+   g.perna(18,V(-.28,.144,-.37),V(-.66,.14,1),0,-21)
+   captada.apoio=true
+  }
   if(j&&golpe==='cometa'&&ordem<4)estrela(p,g,captada)
   if(!j&&['direto','ganchoAlto','aereo','baixo','tarrafa','especial'].includes(golpe))afastarCetro(p,g,captada)
  }

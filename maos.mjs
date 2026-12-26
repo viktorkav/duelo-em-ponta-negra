@@ -15,6 +15,14 @@ export function prepararMaos(all,order,zero,links,id){
   const rest=base(z,y).invert().multiply(zero[i])
   const eixo=links[i-1].vec.clone().applyQuaternion(zero[i-1].clone().invert())
   const foreRest=base(links[i-1].vec,y).invert().multiply(zero[i-1])
+  // Cada falange aponta numa direção da base da mão (palma, lateral,
+  // frente). No Pescador a base do polegar contorna o indicador e a
+  // ponta se apoia por fora. As duas mãos do modelo têm comprimentos
+  // diferentes. Melchior conserva a oposição que envolve o cetro.
+  const lateral=id==='j'?y.clone().projectOnPlane(z).normalize():y
+  const polegar=id==='d'?[[.92,.16,.55],[.27,-.52,1],[-.49,-.82,.81]]:
+   s===-1?[[.96,.23,0],[1,-.56,.03],[.47,-.84,1.01]]:
+    [[.92,.47,.19],[.97,-.59,.28],[.16,-.95,.7]]
   const dedos=[]
   for(const name of ['Thumb','Index','Middle','Ring','Pinky']){
    const cadeia=q()
@@ -27,9 +35,9 @@ export function prepararMaos(all,order,zero,links,id){
     const flex=name==='Thumb'?(segura?[0,.82,.65,.64]:[0,.78,.6,.63])[n]:[0,1.07,1.35,.93][n]
     const inicial=b.quaternion.clone(),ref=inicial.clone()
     const abrir=normal.clone().applyQuaternion(b.getWorldQuaternion(q()).invert())
-    if(id==='d'&&name==='Thumb'){
-     const [a,bend,c]=[[],[.92,.16,.55],[.27,-.52,1],[-.49,-.82,.81]][n]
-     const alvo=normal.clone().multiplyScalar(a).addScaledVector(y,bend).addScaledVector(z,c).normalize()
+    if(name==='Thumb'){
+     const [a,bend,c]=polegar[n-1]
+     const alvo=normal.clone().multiplyScalar(a).addScaledVector(lateral,bend).addScaledVector(z,c).normalize()
      const global=b.getWorldQuaternion(q())
      const ajuste=q().setFromUnitVectors(f,alvo.applyQuaternion(cadeia.clone().invert()))
      ref.multiply(global.clone().invert().multiply(ajuste).multiply(global))
@@ -95,7 +103,8 @@ export function prepararMaos(all,order,zero,links,id){
    if(!reset&&m.y){
     const anterior=m.y.clone().applyQuaternion(q().setFromUnitVectors(m.dir,dir)).projectOnPlane(dir).normalize()
     let roll=Math.atan2(dir.dot(anterior.clone().cross(y)),anterior.dot(y))
-    const step=plantaDireita?.53:cetro?.71:Math.min(.34,.31*Math.max(0,dt))
+    const voltaCetro=k==='varrida'&&p.t>=27
+    const step=plantaDireita?.53:voltaCetro&&cetro?.30:cetro?.71:Math.min(.34,.31*Math.max(0,dt))
     y.copy(anterior).applyAxisAngle(dir,T.MathUtils.clamp(roll,-step,step))
    }
    m.dir=dir;m.y=y
@@ -158,10 +167,16 @@ export function prepararMaos(all,order,zero,links,id){
     // começa no metacarpo do polegar, sem abrir a pega da haste.
     const livreNoAr=livre&&k!=='agarrao'&&k!=='agarrado'&&!planta&&k!=='nocaute'&&!(s===1&&rede)
     const dobra=n===1?[.65,.12,.21,.3,.41]:n===2?[.42,.19,.28,.37,.46]:[.33,.16,.19,.24,.28]
-    const soltar=s===1&&sobe?1:k==='nocaute'?.96:planta?1.08:livreCetro?.97-.08*Math.sin((p.t-dedo)*.31):s===1&&rede?liberar[name]:livreNoAr?1-dobra[dedo]:.94
-    if(inicial&&(s===1||livreCetro)){
-     b.quaternion.copy(ref).slerp(inicial,.83*aberto)
-     b.quaternion.multiply(q().setFromAxisAngle(local,pressao*(n===2?.72:.43)))
+    // Ao sair da areia os dedos vão fechando, a começar pelo
+    // mínimo. A mão de contrapeso também solta a tensão da pega.
+    const sai=k==='rasteira'?T.MathUtils.smoothstep(p.t+.38*dedo,18,24):0
+    const alivia=k==='varrida'?T.MathUtils.smoothstep(p.t,12,18):0
+    const soltar=s===1&&sobe?1:k==='nocaute'?.96:planta?1.08-sai*(.15+dobra[dedo]):livreCetro?.97-.08*Math.sin((p.t-dedo)*.31)-alivia*dobra[dedo]:s===1&&rede?liberar[name]:livreNoAr?1-dobra[dedo]:.94
+    if(inicial&&(id==='j'||s===1||livreCetro)){
+     const abertura=id==='j'?soltar:.83
+     const aperta=id==='j'?.28:n===2?.72:.43
+     b.quaternion.copy(ref).slerp(inicial,abertura*aberto)
+     b.quaternion.multiply(q().setFromAxisAngle(local,pressao*aperta))
      continue
     }
     b.quaternion.copy(inicial||ref).multiply(q().setFromAxisAngle(local,flex*grau*(1-soltar*aberto)))
@@ -229,12 +244,15 @@ export function apoioEsquerdo(p){
  if(k==='defesa')return T.MathUtils.smoothstep(t,0,4)
  if(k==='bloqueio')return 1
  if(k==='varrida')return janela(2,5,11,14)
- if(k==='cometa')return janela(43,46,57,61)
+ if(k==='cometa')return janela(40,47,57,61)
  return 0
 }
 export function firmar(all,p,peso){
  const {center,axis}=segurar(all)
- const alvo=center.addScaledVector(axis,-.132)
+ // Reservar espaço para os nós dos dedos na pegada dupla, em
+ // especial quando o cabo gira para a horizontal.
+ const baixa=p.estado==='bloqueio'&&p.abaixado
+ const alvo=center.addScaledVector(axis,p.estado==='cometa'||baixa?-.155:-.132)
  const a=all.LeftArm,b=all.LeftForeArm,c=all.LeftHand
  const antes=[a,b,c].map(o=>o.quaternion.clone())
  const polo=v(p.dir*.22,-.65,-p.dir*.92)

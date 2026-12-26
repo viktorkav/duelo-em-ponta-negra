@@ -26,6 +26,14 @@ export function afastarCetro(p,g,c){
  const baixa=rede&&p.ordem===3||golpe==='baixo'||golpe==='tarrafa'
  // O punho sai por fora da silhueta. O antebraço dobra no plano
  // do cabo e a ponta longa fica do lado externo da manga.
+ if(alto||chute){
+  const abre=alto?1:-1,contra=p.contra?14:0
+  g.tronco(-.12-.07*u,1.02,9-((alto?68:62)+contra)*u,13,18+27*abre*u,20*abre*u,7-(68+contra)*u,8,8)
+  // O gancho abre a guarda pelo queixo. O chute desloca o
+  // joelho e o braço livre tenta recuperar o equilíbrio.
+  g.braco(7,alto?38:-146,alto?81:-113,.69,.37,u)
+ }
+ if(rede&&p.ordem===1)g.tronco(-.1,.91,48+(p.contra?14:0),13,27,13,39,5,0)
  const h=c.centro.y+.22+(alto?.24:chute?.1:baixa?-.06:.08)*u
  g.pega(15,V(-.45-.21*u,h,.57-.19*u),V(-.76,-1,-.7))
  c.cetro={eixo:V(-.3-.25*u,1,.08+.23*u).normalize(),pega:0,abre:.7*u}
@@ -33,8 +41,8 @@ export function afastarCetro(p,g,c){
  if(rede&&p.ordem===1)g.pega(7,V(.33,c.centro.y+.39,.22),V(1,-.96,-.95))
  else if(rede||baixa)g.braco(7,-75+24*u,30-13*u,.48+.75*u,.13)
  if(!p.contra){
-  const vacila=chute||alto?.13*u:0
-  g.perna(10,V(.27,.142+vacila,.34-.08*u),V(.67,.13,1),0,11)
+  const vacila=(chute?.35:alto?.47:0)*u
+  g.perna(10,V(.27,.142+vacila,.34-(chute?.39:alto?.52:.08)*u),V(.67,.13,1),0,11)
   g.perna(18,V(-.30,.142,-.315),V(-1.17,.13,1),0,-29)
   c.apoio=true
  }

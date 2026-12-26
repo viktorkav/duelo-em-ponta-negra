@@ -21,3 +21,6 @@
 | F1 · movimento | 09:03 | fechamento | Astra 0 · Neon 0 | Astra 1 · Neon 2 | 0 | repetidos juntados com a visual: 1 grave, 3 médios e 1 menor válidos, todos da tarrafa e regressões da F1; triagem em `pedidos/f2-triagem.md` |
 | F2 | 09:41 | fechamento | 0 | 0 | 0 | crítica visual, 4 sugestões; régua inteira passou (p95 7,2 ms) |
 | F2 · movimento | 09:41 | fechamento | Astra 0 · Neon 0 | Astra 1 · Neon 1 | 0 | 2 médios válidos, ambos da corda da Rede de Arrasto, corrigidos pelo condutor; régua final em `provas/fim/` (p95 6,9 ms) |
+| Confronto · 26/12 | 14:45 | revisão manual da v6 | 2 | 5 | 0 | 7 pontos tratados. Dois rounds, 2.586 quadros conferidos, régua passou. Ver [revisão de movimento](CONFRONTO.md). |
+| Confronto · movimento | 14:55 | conferência dos cinco trechos | 0 | 1 | 2 | Ajustados o arco da mão de Melchior e os dedos do Pescador. A sobreposição das botas não se confirmou nos quadros do vídeo. Ver [revisão de movimento](CONFRONTO.md). |
+| Pescador · quadro 17 | 15:22 | revisão do Victor | — | — | — | Corrigidos a inclinação na saudação e o polegar nas mãos fechadas. O novo teste reproduziu a falha anterior nos dois rounds. Ver [quadro 17](CONFRONTO.md#quadro-17-do-primeiro-round). |

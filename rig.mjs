@@ -178,7 +178,7 @@ function postura(p,poses,tick){
  }else if(k==='entrada'){
   const h=ease((t-52)/33)
   a=mix(j?[0,-.12,.75,42,-49,36-43*ease(t/38),11,-99,-49,-37,11,-.46,0,.51,0,0]:
-    [0,0,1.17,-13,46,-23+25*ease(t/46),-13,61,83,-131,-104,.29,.29,-.24,.03,1.15*(1-ease(t/61))],base,h)
+    [0,0,1.17,-13,46,-23+25*ease(t/46),-13,61,83,-131,-104,.29,.29,-.24,.03,0],base,h)
   if(j)a[8]+=102*sin(PI*ease(t/63))
   giro=j?-27*(1-h):36*(1-h)
  }else if(k==='vitoria'){
@@ -451,10 +451,10 @@ export function bind(model,id,motion,apoiarCetro){
    apontar(8,.28,.48,.91,impulso)
   }
   if(k==='vitoria'&&id==='j'){
-   const sobe=ease((t-5)/15),impulso=sin(PI*ease((t-8)/19)),arco=sin((tick-5)*.115)
+   const sobe=ease((t-5)/15),impulso=sin(PI*ease((t-8)/19)),arco=sin((t-5)*.115)
    apontar(14,-.52,.33+.07*arco,-.66,sobe)
    apontar(15,-.68,.41+.39*impulso+.18*arco,-.51+.19*impulso,sobe)
-   apontar(16,.14+.15*sin((tick-9)*.115),1,.21+.38*impulso,ease((t-3)/15))
+   apontar(16,.14+.15*sin((t-9)*.115),1,.21+.38*impulso,ease((t-3)/15))
   }
   if(id==='d'&&k==='dano'&&p.voo&&p.atingidoPor!=='agarrao'){
    // Afasta o cabo já no contato. A mão sai pelo lado de fora
@@ -530,6 +530,19 @@ export function bind(model,id,motion,apoiarCetro){
    const calcanhar=k==='especial'?.042*gate(33,39,54,61):0
    const piso=min(...['Left','Right'].flatMap(n=>[all[n+'ToeBase'].matrixWorld.elements[13]-.055,all[n+'Foot'].matrixWorld.elements[13]-.139+(n==='Left'?calcanhar:0)]))
    actor.position.y-=piso;actor.updateMatrixWorld(true)
+  }
+  // Retirar a ponta do pé da areia ao arrancar ou armar o chute.
+  if(id==='j'&&k==='salto'&&t<7){
+   const fundo=min(...['Left','Right'].map(n=>all[n+'ToeBase'].matrixWorld.elements[13]-.055))
+   if(fundo<0){actor.position.y-=fundo;actor.updateMatrixWorld(true)}
+  }
+  // No antiaéreo a impulsão ocorre na animação, sem trocar
+  // a caixa de contato do motor. O pé de apoio descreve um arco
+  // balístico único, com decolagem e pouso no mesmo plano.
+  if(k==='ascensao'){
+   const arco=p.contato&&!p.contato.noAr?0:.0084*max(0,(t-9)*(25-t))
+   const piso=min(...['Left','Right'].flatMap(n=>[all[n+'ToeBase'].matrixWorld.elements[13]-.055,all[n+'Foot'].matrixWorld.elements[13]-.14]))
+   actor.position.y+=arco-piso;actor.updateMatrixWorld(true)
   }
   const palma=k==='rasteira'?gate(6,13,20,26):chao?(id==='j'?ease((chao.rola-.24)/.62)*(1-ease((chao.ajoelha-.26)/.56)):0):0
   apoiar(all,p,palma)

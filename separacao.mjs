@@ -12,6 +12,28 @@ const segmentos=[
   [s+'UpLeg',s+'Leg',.149],[s+'Leg',s+'Foot',.097],[s+'Foot',s+'ToeBase',.091],
   [s+'Arm',s+'ForeArm',.104],[s+'ForeArm',s+'Hand',.091],[s+'Hand',s+'HandMiddle1',.096]])
 ]
+// Tronco, cabeça, coxas e canelas: onde a mão do cetro não pode parar.
+const volumes=a=>segmentos.filter(([n])=>!/Foot|Arm|Hand/.test(n)).map(([n,f,r])=>({a:ponto(a,n),b:ponto(a,f),r}))
+// A estrela prende a haste no golpe. Se a mão ainda sobra dentro da
+// perna do rival, é o corpo de Melchior que recua o que falta.
+function afastar(a,corpos){
+ const v=ponto(a,'RightHand'),w=ponto(a,'RightHandMiddle1'),q=new T.Vector3(),l=new T.Line3(),dir=a.p.dir
+ let recuo=0
+ for(let i=0;i<=4;i++)for(const {a:x,b:y,r} of corpos){
+  const m=v.clone().lerp(w,i/4)
+  // O ponto mais próximo muda com o recuo: três passos bastam.
+  for(let k=0,dx=0;k<3;k++){
+   l.set(x,y).closestPointToPoint(m,true,q)
+   const h=(r+.085)**2-(m.y-q.y)**2-(m.z-q.z)**2,falta=h>0?dir*(m.x-q.x)+Math.sqrt(h):0
+   if(falta<=0)break
+   dx+=falta;m.x-=dir*falta;recuo=Math.max(recuo,dx)
+  }
+ }
+ recuo=Math.min(recuo,.12)
+ // Na pausa a conta se repete igual; ao sair dela, o recuo se dissolve.
+ if(recuo)mover(a,-dir*recuo)
+ a.sobra=-dir*recuo
+}
 function corpo(a){
  const amostras=[]
  for(const [nome,fim,r] of segmentos){
@@ -219,8 +241,8 @@ function acompanhar(j,d,tick,presos){
  const bote=presos&&k==='varrida'&&j.p.t<6&&!novo
  const inicia=bote&&j.ultimo.estado!=='agarrao'
  for(const [i,a] of [j,d].entries()){
-  const x=raiz(a),antes=anterior(a),p=a.p
-  let desvio=alvos[i],recuo=0
+  const x=raiz(a),p=a.p
+  let antes=anterior(a),desvio=alvos[i],recuo=0
   // Se o bote interrompe o preparo da varrida, devolver aos poucos
   // o recuo do pé de Melchior. No abraço vale a posição de unir().
   if(a===d&&bote){
@@ -232,6 +254,7 @@ function acompanhar(j,d,tick,presos){
    if(pausa)desvio=antes
    else if(!toque){
     const dx=x-a.ultimo.x
+    antes+=a.sobra||0
     const ar=p.y&&p.estado==='dano'
     const abre=(desvio-antes)*p.dir<0
     const passo=ar?Math.min(.06,.39*Math.abs(dx)):abre?.092:Math.min(.089,.018+.62*Math.abs(dx)+Math.abs(antes-desvio)*.16)
@@ -239,6 +262,7 @@ function acompanhar(j,d,tick,presos){
    }
   }
   a.ultimo={tick,estado:p.estado,t:p.t,x,desvio,recuo}
+  a.sobra=0
   mover(a,x+desvio-a.actor.position.x)
  }
  if(atacante){
@@ -307,7 +331,18 @@ export function juntar(motion,id,actor,all,aplicar,rede,anatomia){
    a.updateMatrixWorld(true)
   }
   acompanhar(j,d,tick,presos)
-  j.anatomia.aplicar(tick,j.p);d.anatomia.aplicar(tick,d.p)
+  j.anatomia.aplicar(tick,j.p)
+  const colado=!presos&&Math.abs(j.actor.position.x-d.actor.position.x)<2.2
+  const corpos=colado?volumes(j):null
+  d.anatomia.aplicar(tick,d.p,corpos)
+  if(corpos&&d.p.contato?.osso==='Estrela')afastar(d,corpos)
+  // O apoio do arranque é a ponta do pé, já com o tornozelo
+  // corrigido. Repor a altura até a sola tangenciar o chão.
+  if(j.p.estado==='dash'||j.p.estado==='base'&&j.p.anterior==='dash'&&j.p.t<7){
+   const altura=Math.min(...['Left','Right'].map(l=>j.all[l+'ToeBase'].matrixWorld.elements[13]))
+   const planta=j.p.estado==='dash'?Math.max(0,.079-altura):Math.min(0,.065-altura)
+   if(planta){j.actor.position.y+=planta;j.actor.updateMatrixWorld(true)}
+  }
   j.rede(j.p)
  }
 }
