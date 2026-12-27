@@ -8,7 +8,7 @@ Jogo de luta em 3D com cara de anime, direto no navegador. Um pescador com a tar
 
 ![O pescador prende na tarrafa as estrelas que Melchior lançou](docs/devolucao.jpg)
 
-O jogo nasceu num [vídeo do canal ViktorKav](https://youtu.be/ODsUl1xMTEQ). O Kling 4.5 animou a luta, e o golpe de devolver as estrelas com a tarrafa saiu de uma cena dele. A versão do vídeo ficou pronta em 2h15, com o GPT-6.3 Astra. **Esta é uma versão melhorada depois da gravação**, em 10 rodadas de construtor e crítico.
+O jogo nasceu num [vídeo do canal ViktorKav](https://youtu.be/DkFor9k5nAI). O Kling 4.5 animou a luta, e o golpe de devolver as estrelas com a tarrafa saiu de uma cena dele. A primeira versão ficou pronta em 2h15, com o GPT-6.3 Astra; depois, o jogo passou por mais 10 rodadas de construtor e crítico. Esta é a versão das cenas finais do vídeo.
 
 ## Controles
 
@@ -21,6 +21,7 @@ O jogo nasceu num [vídeo do canal ViktorKav](https://youtu.be/ODsUl1xMTEQ). O K
 | S | Tarrafa |
 | Espaço | Defender |
 | ← ou → com A, de perto | Agarrar |
+| ↑ com A | Voadora |
 | ↓ com A | Soco baixo |
 | ↓ com S | Rasteira |
 | D | Rede de Arrasto, com a energia cheia |
